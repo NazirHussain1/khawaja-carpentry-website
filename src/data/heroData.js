@@ -48,6 +48,7 @@ export const heroProducts = [
 
 export const heroConfig = {
   mainHeading: 'Manufacturer & Supplier',
+  mainHeadingArabic: 'Faisal Fareed Woods TR L.L.C',
   mainDescription: 'Manufacturing, supplying & repairing high-quality wooden pallets, plastic pallets, wooden crates and jumbo bags for industries across UAE.',
   primaryButton: {
     text: 'Get Free Quote',

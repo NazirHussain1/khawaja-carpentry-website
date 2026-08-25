@@ -85,15 +85,26 @@ export default function HeroSection() {
         {/* Top Content */}
         <div className="flex flex-1 items-center pt-8 lg:pt-4">
           <div className="w-full max-w-2xl">
-            <span className="animate-hero-enter text-[10px] font-black uppercase tracking-[0.2em] text-sky-200 sm:text-xs">Industrial packaging, made dependable</span>
-            <motion.h1
-              className="mt-3 max-w-2xl font-serif text-4xl font-normal leading-[0.98] tracking-normal sm:text-5xl lg:text-7xl"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              {heroConfig.mainHeading}
-            </motion.h1>
+            <span className="animate-hero-enter text-[10px] font-black uppercase tracking-[0.2em] text-[#fff2dd] sm:text-xs">Industrial packaging, made dependable</span>
+            <div className="mt-3">
+              <motion.h1
+                className="brand-arabic-style max-w-2xl text-4xl font-normal leading-[0.98] tracking-normal sm:text-5xl lg:text-7xl"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+              >
+                {heroConfig.mainHeading}
+              </motion.h1>
+              <motion.h1
+                className="brand-arabic-style max-w-2xl text-3xl font-normal leading-[0.98] tracking-normal sm:text-4xl lg:text-5xl mt-2"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                style={{ color: '#f3c16a' }}
+              >
+                {heroConfig.mainHeadingArabic}
+              </motion.h1>
+            </div>
 
             {/* Dynamic Product Heading */}
             <AnimatePresence mode="wait">
@@ -105,10 +116,29 @@ export default function HeroSection() {
                 transition={{ duration: 0.5 }}
                 className="mt-2"
               >
-                <h2 className="text-lg font-semibold text-sky-200 sm:text-xl lg:text-2xl">
+                <h2 className="text-lg font-semibold text-[#fff2dd] sm:text-xl lg:text-2xl">
                   {activeProduct.heading}
                 </h2>
-                <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-200 sm:text-base sm:leading-7 lg:text-lg">
+                <p className="mt-1 max-w-2xl text-sm leading-6 text-[#fff2dd] sm:text-base sm:leading-7 lg:text-lg">
+                  {activeProduct.description}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Dynamic Product Heading */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeProduct.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.5 }}
+                className="mt-2"
+              >
+                <h2 className="text-lg font-semibold text-[#fff2dd] sm:text-xl lg:text-2xl">
+                  {activeProduct.heading}
+                </h2>
+                <p className="mt-1 max-w-2xl text-sm leading-6 text-[#fff2dd] sm:text-base sm:leading-7 lg:text-lg">
                   {activeProduct.description}
                 </p>
               </motion.div>

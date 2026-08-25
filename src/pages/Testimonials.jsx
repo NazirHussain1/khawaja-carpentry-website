@@ -1,6 +1,7 @@
 import { BadgeCheck, Quote, Star } from 'lucide-react';
 import { CallIcon } from '../components/common/ContactIcons.jsx';
 import WhatsAppIcon from '../components/common/WhatsAppIcon.jsx';
+import { createWhatsAppUrl } from '../config/constants.js';
 
 const whatsappUrl = `https://wa.me/971542046121?text=${encodeURIComponent('Hello, I want to work with a trusted pallet supplier in UAE.')}`;
 
@@ -13,79 +14,84 @@ const testimonials = [
   ['Gulf Storage Company', 'Best supplier for warehouse pallets and packaging materials.']
 ];
 
+function SectionHeading({ eyebrow, title, subtitle }) {
+  return (
+    <div className="mx-auto max-w-3xl text-center">
+      {eyebrow && <span className="inline-flex border-b border-[#d9bd98] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#8b4f24]">{eyebrow}</span>}
+      <h2 className="mt-5 font-serif text-4xl font-normal leading-tight text-[#2a170f] sm:text-5xl">{title}</h2>
+      {subtitle && <p className="mt-5 text-base leading-8 text-slate-600">{subtitle}</p>}
+    </div>
+  );
+}
+
 export default function Testimonials() {
   return (
     <>
-      <section
-        className="relative isolate min-h-[460px] bg-slate-950 text-white sm:min-h-[500px]"
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg, rgba(2, 2, 79, 0.94), rgba(22, 17, 86, 0.86), rgba(2, 6, 23, 0.62)), url('https://res.cloudinary.com/dqrldug5h/image/upload/v1786590697/khawaja-carpentry/gvlxhu5tub1xya5e6nwl.webp')",
-          backgroundPosition: 'center',
-          backgroundSize: 'cover'
-        }}
-      >
-        <div className="mx-auto flex min-h-[460px] max-w-7xl items-center px-4 py-16 sm:min-h-[500px] sm:px-6 sm:py-20 lg:px-8">
-          <div className="max-w-4xl">
-            <span className="inline-flex rounded-full bg-indigo-500/20 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-sky-100 ring-1 ring-white/10">Testimonials — Client Reviews</span>
-            <h1 className="brand-arabic-style mt-6 text-3xl leading-tight sm:text-5xl lg:text-7xl">Faisal Fareed Woods TR L.L.C Sharjah UAE</h1>
-            <p className="mt-6 max-w-3xl text-base leading-8 text-slate-200 sm:text-xl">
-              Trusted by warehouses, factories, exporters, logistics companies, and industrial businesses across UAE.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-indigo-950/30 transition hover:-translate-y-1 hover:from-violet-600 hover:to-sky-400" href={whatsappUrl} target="_blank" rel="noreferrer">
-                <WhatsAppIcon className="size-5" /> Get Free Quote
-              </a>
-              <a className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-4 text-sm font-extrabold text-white backdrop-blur transition hover:-translate-y-1 hover:bg-white/15" href={whatsappUrl} target="_blank" rel="noreferrer">
-                <WhatsAppIcon className="size-5" /> WhatsApp Now
-              </a>
+      <section className="relative isolate min-h-[calc(100svh-150px)] overflow-hidden bg-[#2a170f] text-white lg:h-[calc(100vh-128px)] lg:min-h-[540px]">
+        <img className="absolute inset-0 -z-20 h-full w-full object-cover" src="https://res.cloudinary.com/dqrldug5h/image/upload/v1786590697/khawaja-carpentry/gvlxhu5tub1xya5e6nwl.webp" alt="" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,rgba(42,23,15,0.92),rgba(91,53,31,0.72)_50%,rgba(42,23,15,0.62))]" aria-hidden="true" />
+        <div className="relative mx-auto flex min-h-[calc(100svh-150px)] max-w-7xl flex-col justify-center px-4 py-7 sm:px-6 lg:h-full lg:min-h-0 lg:px-8 lg:py-6">
+          <nav className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#fff2dd]" aria-label="Breadcrumb">
+            <a className="transition hover:text-white" href="/" data-spa-link="true">Home</a>
+            <span>/</span>
+            <span className="text-white">Testimonials</span>
+          </nav>
+          <div className="flex flex-1 items-center pt-6 lg:pt-2">
+            <div className="w-full max-w-xl">
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#f3c16a] sm:text-xs">Testimonials — Client Reviews</span>
+              <h1 className="brand-arabic-style mt-3 max-w-xl text-4xl leading-[0.98] sm:text-5xl lg:text-6xl">Faisal Fareed Woods TR L.L.C</h1>
+              <h2 className="mt-3 text-lg font-semibold text-[#fff2dd] sm:text-xl lg:text-2xl">Trusted by UAE Industrial Clients</h2>
+              <p className="mt-2 max-w-lg text-sm leading-6 text-slate-100 sm:text-base sm:leading-7">
+                Trusted by warehouses, factories, exporters, logistics companies, and industrial businesses across UAE.
+              </p>
+              <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#fff8ed] px-6 py-3 text-sm font-bold text-[#5b351f] shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:bg-[#fff2dd] sm:min-h-0" href={whatsappUrl} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon className="size-5" /> Get Quote
+                </a>
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/45 bg-black/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-1 hover:bg-white/10 sm:min-h-0" href={whatsappUrl} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon className="size-5" /> WhatsApp Now
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-slate-50 px-4 py-16 sm:px-6 lg:px-8">
+      <section className="bg-[#f7efe2] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-indigo-700 shadow-sm">
-              <BadgeCheck size={14} /> Trusted Feedback
-            </span>
-            <h2 className="mt-5 text-3xl font-black text-[#02024f] sm:text-4xl">What Our Clients Say</h2>
-            <p className="mt-4 text-base leading-7 text-slate-600">Premium pallet and packaging supply trusted by UAE businesses.</p>
-          </div>
-
+          <SectionHeading eyebrow="Trusted Feedback" title="What Our Clients Say" subtitle="Premium pallet and packaging supply trusted by UAE businesses." />
           <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {testimonials.map(([name, review], index) => (
-              <article className="group rounded-none border border-slate-200 bg-white p-7 shadow-md shadow-slate-950/5 transition duration-300 hover:shadow-2xl hover:shadow-indigo-950/10" key={name}>
+              <article className="group border border-[#ead2b5] bg-white p-7 shadow-[0_18px_38px_rgba(63,36,23,0.08)] transition duration-300 hover:border-[#d18a2f] hover:shadow-[0_22px_44px_rgba(63,36,23,0.14)]" key={name}>
                 <div className="flex items-start justify-between gap-4">
-                  <div className="grid size-12 place-items-center rounded-none bg-gradient-to-br from-indigo-600 to-sky-500 text-white shadow-lg shadow-indigo-950/20">
+                  <div className="grid size-12 place-items-center rounded-full bg-[#fff8ed] text-[#8b4f24] shadow-lg shadow-[#2a170f]/20">
                     <Quote size={23} />
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#fff8ed] px-3 py-1 text-xs font-bold text-[#8b4f24]">
                     <BadgeCheck size={13} />
                     Verified Client
                   </span>
                 </div>
 
-                <div className="mt-5 flex gap-1 text-yellow-400" aria-label="5 star rating">
+                <div className="mt-5 flex gap-1 text-[#f3c16a]" aria-label="5 star rating">
                   {[0, 1, 2, 3, 4].map((star) => (
                     <Star className="transition duration-300 group-hover:scale-110" fill="currentColor" size={18} strokeWidth={0} style={{ transitionDelay: `${star * 40}ms` }} key={star} />
                   ))}
                 </div>
 
-                <p className="mt-5 text-base leading-8 text-slate-600">&quot;{review}&quot;</p>
-                <h3 className="mt-7 text-xl font-black text-[#02024f]">{name}</h3>
-                <span className="mt-2 block text-sm font-semibold text-indigo-700">UAE Industrial Client #{index + 1}</span>
+                <p className="mt-5 text-base leading-8 text-slate-600">"{review}"</p>
+                <h3 className="mt-7 font-serif text-2xl font-normal text-[#2a170f]">{name}</h3>
+                <span className="mt-2 block text-sm font-semibold text-[#8b4f24]">UAE Industrial Client #{index + 1}</span>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#02024f] px-4 py-14 text-center text-white sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-black">Ready to Work With a Trusted Pallet Supplier?</h2>
+      <section className="bg-[#2a170f] px-4 py-14 text-center text-white sm:px-6 lg:px-8">
+        <h2 className="font-serif text-4xl font-normal">Ready to Work With a Trusted Pallet Supplier?</h2>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <a className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1" href={whatsappUrl} target="_blank" rel="noreferrer">
+          <a className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fff8ed] px-7 py-4 text-sm font-extrabold text-[#5b351f] transition hover:-translate-y-1 hover:bg-[#fff2dd]" href={whatsappUrl} target="_blank" rel="noreferrer">
             <WhatsAppIcon className="size-5" /> Request Quote
           </a>
           <a className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1 hover:bg-white/15" href="tel:+971588441600">

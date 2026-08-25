@@ -126,11 +126,12 @@ function quoteUrl(size) {
   return createWhatsAppUrl(`Hello, I need a quote for ${size} wooden crate.`);
 }
 
-function SectionHeading({ title, subtitle }) {
+function SectionHeading({ eyebrow, title, subtitle }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <h2 className="text-3xl font-black text-[#02024f] sm:text-4xl">{title}</h2>
-      {subtitle && <p className="mt-4 text-base leading-7 text-slate-600">{subtitle}</p>}
+      {eyebrow && <span className="inline-flex border-b border-[#d9bd98] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#8b4f24]">{eyebrow}</span>}
+      <h2 className="mt-5 font-serif text-4xl font-normal leading-tight text-[#2a170f] sm:text-5xl">{title}</h2>
+      {subtitle && <p className="mt-5 text-base leading-8 text-slate-600">{subtitle}</p>}
     </div>
   );
 }
@@ -139,10 +140,10 @@ function CrateSizeSection({ item, index }) {
   const isAlt = index % 2 === 1;
 
   return (
-    <section className="bg-[#fffefa] scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8" id={item.id}>
+    <section className={`${isAlt ? 'bg-[#f7efe2]' : 'bg-[#fff8ed]'} scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8`} id={item.id}>
       <div className={`mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center ${isAlt ? 'lg:[&>*:first-child]:order-2' : ''}`}>
         <img
-          className="h-80 w-full object-cover sm:h-96"
+          className="h-80 w-full object-cover sm:h-96 shadow-[0_18px_38px_rgba(63,36,23,0.08)]"
           src={imageUrl(item.image)}
           alt={item.heading}
           width="1000"
@@ -151,21 +152,21 @@ function CrateSizeSection({ item, index }) {
           decoding="async"
         />
         <div>
-          <span className="border-b border-[#b9c7c2] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#52837d]">
+          <span className="border-b border-[#d9bd98] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#8b4f24]">
             {item.badge}
           </span>
-          <h2 className="mt-4 font-serif text-4xl font-normal leading-tight text-[#173b42] sm:text-5xl">{item.heading}</h2>
+          <h2 className="mt-4 font-serif text-4xl font-normal leading-tight text-[#2a170f] sm:text-5xl">{item.heading}</h2>
           <p className="mt-4 text-base leading-8 text-slate-600">{item.description}</p>
-          <div className="mt-6 overflow-hidden border-t border-[#dedbd2]">
+          <div className="mt-6 overflow-hidden border-t border-[#ead2b5]">
             {item.specs.map(([label, value]) => (
               <div className="grid grid-cols-[44%_1fr] border-b border-slate-100 last:border-b-0" key={label}>
-                <strong className="bg-[#fffefa] px-4 py-3 text-sm text-[#315b5d]">{label}</strong>
+                <strong className="bg-[#fff8ed] px-4 py-3 text-sm text-[#315b5d]">{label}</strong>
                 <span className="px-4 py-3 text-sm font-medium text-slate-700">{value}</span>
               </div>
             ))}
           </div>
           <a
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-[50px] bg-gradient-to-r from-indigo-600 to-sky-500 px-9 py-[14px] text-base font-semibold text-white shadow-xl shadow-indigo-950/20 transition hover:-translate-y-1 hover:from-violet-600 hover:to-sky-400"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#5b351f] px-9 py-4 text-base font-semibold text-white shadow-xl shadow-[#2a170f]/20 transition hover:-translate-y-1 hover:bg-[#2a170f]"
             href={quoteUrl(item.quoteLabel)}
             target="_blank"
             rel="noreferrer"
@@ -184,21 +185,41 @@ export default function WoodenCrates() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#02024f] via-indigo-800 to-sky-600 px-4 py-20 text-white sm:px-6 lg:px-8">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.18),transparent_34%),radial-gradient(circle_at_bottom_left,rgba(125,211,252,0.16),transparent_28%)]" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl">
-          <nav className="flex flex-wrap items-center gap-2 text-sm font-semibold text-sky-100" aria-label="Breadcrumb">
+      <section className="relative isolate min-h-[calc(100svh-150px)] overflow-hidden bg-[#2a170f] text-white lg:h-[calc(100vh-128px)] lg:min-h-[540px]">
+        <img className="absolute inset-0 -z-20 h-full w-full object-cover" src="https://res.cloudinary.com/dqrldug5h/image/upload/v1786590697/khawaja-carpentry/gvlxhu5tub1xya5e6nwl.webp" alt="" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,rgba(42,23,15,0.92),rgba(91,53,31,0.72)_50%,rgba(42,23,15,0.62))]" aria-hidden="true" />
+        <div className="relative mx-auto flex min-h-[calc(100svh-150px)] max-w-7xl flex-col justify-center px-4 py-7 sm:px-6 lg:h-full lg:min-h-0 lg:px-8 lg:py-6">
+          <nav className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#fff2dd]" aria-label="Breadcrumb">
             <a className="transition hover:text-white" href="/" data-spa-link="true">Home</a>
             <span>/</span>
             <a className="transition hover:text-white" href="/products" data-spa-link="true">Products</a>
             <span>/</span>
             <span className="text-white">Wooden Crates</span>
           </nav>
-          <div className="mt-10 max-w-4xl">
-            <h1 className="text-4xl font-black leading-tight sm:text-5xl lg:text-7xl">Wooden Crates - All Sizes</h1>
-            <p className="mt-6 max-w-3xl text-base leading-8 text-slate-100 sm:text-xl">
-              Brand new wooden crates for shipping, storage &amp; export. Standard &amp; custom sizes. Free delivery across UAE.
-            </p>
+          <div className="flex flex-1 items-center pt-6 lg:pt-2">
+            <div className="w-full max-w-xl">
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#f3c16a] sm:text-xs">Wooden Crates</span>
+              <h1 className="brand-arabic-style mt-3 max-w-xl text-4xl leading-[0.98] sm:text-5xl lg:text-6xl">Heavy-Duty Wooden Crates</h1>
+              <h2 className="mt-3 text-lg font-semibold text-[#fff2dd] sm:text-xl lg:text-2xl">For Safe Shipping & Storage</h2>
+              <p className="mt-2 max-w-lg text-sm leading-6 text-slate-100 sm:text-base sm:leading-7">
+                We manufacture brand new wooden crates for industrial packaging, export shipping, machinery protection, warehouse storage, fragile cargo, and heavy equipment transport across UAE.
+              </p>
+              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+                {introFeatures.map((feature) => (
+                  <li className="flex items-start gap-2 text-sm font-bold text-slate-100" key={feature}>
+                    <CheckCircle2 className="mt-0.5 shrink-0 text-[#f3c16a]" size={18} /> {feature}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#fff8ed] px-6 py-3 text-sm font-bold text-[#5b351f] shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:bg-[#fff2dd] sm:min-h-0" href={quoteUrl('wooden crates')} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon className="size-5" /> Get Quote
+                </a>
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/45 bg-black/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-1 hover:bg-white/10 sm:min-h-0" href="tel:+971588441600">
+                  <CallIcon className="size-5" /> Call Now
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -206,7 +227,7 @@ export default function WoodenCrates() {
       <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
           <img
-            className="h-[360px] w-full rounded-3xl object-cover shadow-2xl shadow-slate-950/15 sm:h-[460px]"
+            className="h-[360px] w-full object-cover shadow-[0_18px_38px_rgba(63,36,23,0.08)] sm:h-[460px]"
             src={imageUrl('wooden boxes heavy duty.jpeg')}
             alt="Heavy-duty wooden crates"
             width="1200"
@@ -215,7 +236,7 @@ export default function WoodenCrates() {
           />
           <div>
             <span className="text-xs font-black uppercase tracking-[0.2em] text-indigo-700">Wooden Crates</span>
-            <h2 className="mt-4 text-4xl font-black leading-tight text-[#02024f] sm:text-5xl">Heavy-Duty Wooden Crates for Safe Shipping &amp; Storage</h2>
+            <h2 className="mt-4 font-serif text-4xl font-normal leading-tight text-[#2a170f] sm:text-5xl">Heavy-Duty Wooden Crates for Safe Shipping & Storage</h2>
             <p className="mt-5 text-base leading-8 text-slate-600 sm:text-lg">
               We manufacture brand new wooden crates for industrial packaging, export shipping, machinery protection, warehouse storage, fragile cargo, and heavy equipment transport across UAE.
             </p>
@@ -227,7 +248,7 @@ export default function WoodenCrates() {
               ))}
             </ul>
             <a
-              className="mt-8 inline-flex items-center justify-center gap-2 rounded-[50px] bg-gradient-to-r from-indigo-600 to-sky-500 px-9 py-[14px] text-base font-semibold text-white shadow-xl shadow-indigo-950/25 transition hover:-translate-y-1 hover:from-violet-600 hover:to-sky-400"
+              className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-[#5b351f] px-9 py-4 text-base font-semibold text-white shadow-xl shadow-[#2a170f]/20 transition hover:-translate-y-1 hover:bg-[#2a170f]"
               href={quoteUrl('wooden crates')}
               target="_blank"
               rel="noreferrer"
@@ -238,7 +259,7 @@ export default function WoodenCrates() {
         </div>
       </section>
 
-      <section className="px-4 py-14 sm:px-6 lg:px-8" style={{ backgroundColor: '#F2E6EE' }} id="crate-sizes">
+      <section className="bg-[#f7efe2] px-4 py-14 sm:px-6 lg:px-8" id="crate-sizes">
         <div className="mx-auto max-w-7xl">
           <SectionHeading title="Standard Crate Sizes" />
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -273,7 +294,7 @@ export default function WoodenCrates() {
 
       {crateSizes.map((item, index) => <CrateSizeSection item={item} index={index} key={item.id} />)}
 
-      <section className="scroll-mt-24 bg-[#f4f8ff] px-4 py-16 sm:px-6 lg:px-8" id="custom-crate">
+      <section className="bg-[#f7efe2] px-4 py-16 sm:px-6 lg:px-8" id="custom-crate">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
           <div className="grid min-h-80 place-items-center rounded-none bg-white p-10 text-center shadow-2xl shadow-indigo-950/10 ring-1 ring-indigo-100">
             <div>
@@ -299,67 +320,72 @@ export default function WoodenCrates() {
         </div>
       </section>
 
-      <section className="bg-white px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading title="Why Our Wooden Crates?" />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {benefits.map(([Icon, title]) => (
-              <article className="rounded-none border border-indigo-100 bg-white p-6 text-center shadow-lg shadow-indigo-950/5" key={title}>
-                <Icon className="mx-auto text-indigo-600" size={32} />
-                <h3 className="mt-4 text-lg font-black text-[#02024f]">{title}</h3>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+<section className="bg-[#fff8ed] px-4 py-20 sm:px-6 lg:px-8">
+  <div className="mx-auto max-w-7xl">
+    <SectionHeading eyebrow="Benefits" title="Why Our Wooden Crates?" />
+    <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {benefits.map(([Icon, title]) => (
+        <article className="border border-[#ead2b5] bg-white p-6 text-center shadow-[0_18px_38px_rgba(63,36,23,0.08)]" key={title}>
+          <Icon className="mx-auto text-[#8b4f24]" size={32} />
+          <h3 className="mt-4 font-black text-[#2a170f]">{title}</h3>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
 
-      <section className="bg-[#F2E6EE] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading title="What Are Wooden Crates Used For?" />
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {useCases.map((item) => <span className="rounded-full bg-white px-5 py-3 text-sm font-bold text-[#02024f] shadow-sm ring-1 ring-indigo-100" key={item}>{item}</span>)}
-          </div>
-        </div>
-      </section>
+<section className="bg-[#f7efe2] px-4 py-20 sm:px-6 lg:px-8">
+  <div className="mx-auto max-w-7xl">
+    <SectionHeading eyebrow="Applications" title="What Are Wooden Crates Used For?" />
+    <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {useCases.map((item) => (
+        <article className="flex items-center justify-center gap-3 border border-[#ead2b5] bg-white p-5 shadow-[0_12px_28px_rgba(63,36,23,0.06)]" key={item}>
+          <PackageCheck className="shrink-0 text-[#8b4f24]" size={22} />
+          <span className="font-black text-[#2a170f]">{item}</span>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
 
-      <section className="bg-white px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <SectionHeading title="Frequently Asked Questions" />
-          <div className="mt-10 grid gap-4">
-            {faqs.map(([question, answer], index) => {
-              const isOpen = openFaq === index;
-              return (
-                <article className="overflow-hidden rounded-none border border-slate-200 bg-white shadow-sm" key={question}>
-                  <button className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left" type="button" onClick={() => setOpenFaq(isOpen ? -1 : index)}>
-                    <span className="font-black text-[#02024f]">{question}</span>
-                    <ChevronDown className={`shrink-0 text-indigo-600 transition ${isOpen ? 'rotate-180' : ''}`} size={20} />
-                  </button>
-                  <div className={`grid transition-all duration-300 ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-                    <div className="overflow-hidden">
-                      <p className="border-t border-slate-100 px-6 pb-6 pt-4 text-sm leading-7 text-slate-600">{answer}</p>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+<section className="bg-[#fff8ed] px-4 py-20 sm:px-6 lg:px-8">
+  <div className="mx-auto max-w-4xl">
+    <SectionHeading eyebrow="FAQs" title="Frequently Asked Questions" />
+    <div className="mt-10 grid gap-4">
+      {faqs.map(([question, answer], index) => {
+        const isOpen = openFaq === index;
+        return (
+          <article className="overflow-hidden rounded-none border border-[#ead2b5] bg-white shadow-[0_12px_28px_rgba(63,36,23,0.06)]" key={question}>
+            <button className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left" type="button" onClick={() => setOpenFaq(isOpen ? -1 : index)}>
+              <span className="font-black text-[#2a170f]">{question}</span>
+              <ChevronDown className={`shrink-0 text-[#8b4f24] transition ${isOpen ? 'rotate-180' : ''}`} size={20} />
+            </button>
+            <div className={`grid transition-all duration-300 ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+              <div className="overflow-hidden">
+                <p className="border-t border-[#ead2b5] px-6 pb-6 pt-4 text-sm leading-7 text-slate-600">{answer}</p>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
 
-      <ProductInquirySection productType="Wooden Crates" />
+<ProductInquirySection productType="Wooden Crates" />
 
-      <section className="bg-[#02024f] px-4 py-14 text-center text-white sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-black">Need Wooden Crates in UAE?</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300">Send your crate size, cargo details, and delivery location to get the best price.</p>
-        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <a className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1" href={quoteUrl('wooden crates')} target="_blank" rel="noreferrer">
-            <WhatsAppIcon className="size-5" /> Request Quote
-          </a>
-          <a className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1 hover:bg-white/15" href="tel:+971588441600">
-            <CallIcon className="size-5" /> Call Now
-          </a>
-        </div>
-      </section>
+<section className="bg-[#2a170f] px-4 py-14 text-center text-white sm:px-6 lg:px-8">
+  <h2 className="font-serif text-4xl font-normal">Need Wooden Crates in UAE?</h2>
+  <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#fff2dd]">Send your crate size, cargo details, and delivery location to get the best price.</p>
+  <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+    <a className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fff8ed] px-7 py-4 text-sm font-extrabold text-[#5b351f] transition hover:-translate-y-1 hover:bg-[#fff2dd]" href={quoteUrl('wooden crates')} target="_blank" rel="noreferrer">
+      <WhatsAppIcon className="size-5" /> Request Quote
+    </a>
+    <a className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1 hover:bg-white/15" href="tel:+971588441600">
+      <CallIcon className="size-5" /> Call Now
+    </a>
+  </div>
+</section>
     </>
   );
 }
