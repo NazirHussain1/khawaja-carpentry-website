@@ -25,13 +25,23 @@ const galleryItems = [
 ];
 
 const stats = [
-  { icon: TrendingUp, value: '15+', label: 'Years Experience', color: 'from-indigo-500 to-purple-500' },
-  { icon: Package, value: '50K+', label: 'Products Delivered', color: 'from-sky-500 to-blue-500' },
-  { icon: Users, value: '500+', label: 'Happy Clients', color: 'from-violet-500 to-indigo-500' },
-  { icon: Award, value: '100%', label: 'Quality Assured', color: 'from-pink-500 to-rose-500' }
+  { icon: TrendingUp, value: '15+', label: 'Years Experience', color: 'from-[#5b351f] to-[#8b4f24]' },
+  { icon: Package, value: '50K+', label: 'Products Delivered', color: 'from-[#8b4f24] to-[#d18a2f]' },
+  { icon: Users, value: '500+', label: 'Happy Clients', color: 'from-[#d18a2f] to-[#f3c16a]' },
+  { icon: Award, value: '100%', label: 'Quality Assured', color: 'from-[#f3c16a] to-[#fff2dd]' }
 ];
 
 const whatsappUrl = `https://wa.me/${contactInfo.whatsapp}?text=${encodeURIComponent('Hello, I need quality industrial packaging solutions.')}`;
+
+function SectionHeading({ eyebrow, title, subtitle }) {
+  return (
+    <div className="mx-auto max-w-3xl text-center">
+      {eyebrow && <span className="inline-flex border-b border-[#d9bd98] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#8b4f24]">{eyebrow}</span>}
+      <h2 className="mt-5 font-serif text-4xl font-normal leading-tight text-[#2a170f] sm:text-5xl">{title}</h2>
+      {subtitle && <p className="mt-5 text-base leading-8 text-slate-600">{subtitle}</p>}
+    </div>
+  );
+}
 
 export default function Gallery() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -75,40 +85,43 @@ export default function Gallery() {
 
   return (
     <>
-      <section
-        className="relative isolate min-h-[460px] bg-slate-950 text-white sm:min-h-[520px]"
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg, rgba(2, 2, 79, 0.94), rgba(22, 17, 86, 0.86), rgba(2, 6, 23, 0.62)), url('https://res.cloudinary.com/dqrldug5h/image/upload/v1786590697/khawaja-carpentry/gvlxhu5tub1xya5e6nwl.webp')",
-          backgroundPosition: 'center',
-          backgroundSize: 'cover'
-        }}
-      >
-        <div className="mx-auto flex min-h-[460px] max-w-7xl items-center px-4 py-16 sm:min-h-[520px] sm:px-6 sm:py-20 lg:px-8">
-          <div className="max-w-4xl">
-            <span className="inline-flex rounded-full bg-indigo-500/20 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-sky-100 ring-1 ring-white/10">Gallery — Our Work</span>
-            <h1 className="brand-arabic-style mt-6 text-3xl leading-tight sm:text-5xl lg:text-7xl">Faisal Fareed Woods TR L.L.C Sharjah UAE</h1>
-            <p className="mt-6 max-w-3xl text-base leading-8 text-slate-200 sm:text-xl">
-              Explore our wooden pallets, wooden crates, plastic pallets, jumbo bags, warehouse stock, export packing, and industrial supply operations across UAE.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-indigo-950/30 transition hover:-translate-y-1 hover:from-violet-600 hover:to-sky-400" href={whatsappUrl} target="_blank" rel="noreferrer">
-                <WhatsAppIcon className="size-5" /> Get Free Quote
-              </a>
-              <a className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-4 text-sm font-extrabold text-white backdrop-blur transition hover:-translate-y-1 hover:bg-white/15" href={whatsappUrl} target="_blank" rel="noreferrer">
-                <WhatsAppIcon className="size-5" /> WhatsApp Now
-              </a>
+      <section className="relative isolate min-h-[calc(100svh-150px)] overflow-hidden bg-[#2a170f] text-white lg:h-[calc(100vh-128px)] lg:min-h-[540px]">
+        <img className="absolute inset-0 -z-20 h-full w-full object-cover" src="https://res.cloudinary.com/dqrldug5h/image/upload/v1786590697/khawaja-carpentry/gvlxhu5tub1xya5e6nwl.webp" alt="" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,rgba(42,23,15,0.92),rgba(91,53,31,0.72)_50%,rgba(42,23,15,0.62))]" aria-hidden="true" />
+        <div className="relative mx-auto flex min-h-[calc(100svh-150px)] max-w-7xl flex-col justify-center px-4 py-7 sm:px-6 lg:h-full lg:min-h-0 lg:px-8 lg:py-6">
+          <nav className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#fff2dd]" aria-label="Breadcrumb">
+            <a className="transition hover:text-white" href="/" data-spa-link="true">Home</a>
+            <span>/</span>
+            <span className="text-white">Gallery</span>
+          </nav>
+          <div className="flex flex-1 items-center pt-6 lg:pt-2">
+            <div className="w-full max-w-xl">
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#f3c16a] sm:text-xs">Gallery — Our Work</span>
+              <h1 className="brand-arabic-style mt-3 max-w-xl text-4xl leading-[0.98] sm:text-5xl lg:text-6xl">Faisal Fareed Woods TR L.L.C</h1>
+              <h2 className="mt-3 text-lg font-semibold text-[#fff2dd] sm:text-xl lg:text-2xl">Explore Our Products & Projects</h2>
+              <p className="mt-2 max-w-lg text-sm leading-6 text-slate-100 sm:text-base sm:leading-7">
+                Explore our wooden pallets, wooden crates, plastic pallets, jumbo bags, warehouse stock, export packing, and industrial supply operations across UAE.
+              </p>
+              <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#fff8ed] px-6 py-3 text-sm font-bold text-[#5b351f] shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:bg-[#fff2dd] sm:min-h-0" href={whatsappUrl} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon className="size-5" /> Get Quote
+                </a>
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/45 bg-black/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-1 hover:bg-white/10 sm:min-h-0" href={whatsappUrl} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon className="size-5" /> WhatsApp Now
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-slate-50 px-4 py-16 sm:px-6 lg:px-8">
+      <section className="bg-[#f7efe2] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-wrap justify-center gap-2">
+          <SectionHeading eyebrow="Filter" title="Browse Our Gallery" subtitle="Filter by product category to explore our work." />
+          <div className="mt-8 flex flex-wrap justify-center gap-2">
             {filters.map((filter) => (
               <button
-                className={`rounded-full px-5 py-2.5 text-sm font-bold transition duration-300 ${activeFilter === filter ? 'bg-gradient-to-r from-indigo-600 to-sky-500 text-white shadow-lg shadow-indigo-950/20' : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:-translate-y-0.5 hover:bg-indigo-50 hover:text-indigo-700'}`}
+                className={`rounded-full px-5 py-2.5 text-sm font-bold transition duration-300 ${activeFilter === filter ? 'bg-[#5b351f] text-white shadow-lg shadow-[#2a170f]/20' : 'bg-white text-[#2a170f] border border-[#ead2b5] hover:bg-[#fff8ed] hover:text-[#5b351f]'}`}
                 type="button"
                 onClick={() => {
                   setActiveFilter(filter);
@@ -124,20 +137,20 @@ export default function Gallery() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredItems.map((item, index) => (
               <button
-                className="group relative min-h-72 overflow-hidden rounded-3xl bg-slate-900 text-left shadow-lg shadow-slate-950/10 transition duration-300 hover:shadow-2xl hover:shadow-indigo-950/15"
+                className="group relative min-h-72 overflow-hidden rounded-none bg-[#2a170f] text-left shadow-[0_18px_38px_rgba(63,36,23,0.16)] transition duration-300 hover:shadow-[0_22px_44px_rgba(63,36,23,0.22)]"
                 type="button"
                 onClick={() => setActiveIndex(index)}
                 key={`${item.title}-${item.image}`}
               >
                 <img className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110" src={item.image} alt={item.title} width="1200" height="800" loading="lazy" decoding="async" />
-                <span className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent" />
-                <span className="absolute inset-0 grid place-items-center bg-slate-950/0 opacity-0 transition duration-300 group-hover:bg-slate-950/45 group-hover:opacity-100">
+                <span className="absolute inset-0 bg-gradient-to-t from-[#2a170f]/95 via-[#2a170f]/30 to-transparent" />
+                <span className="absolute inset-0 grid place-items-center bg-[#2a170f]/0 opacity-0 transition duration-300 group-hover:bg-[#2a170f]/50 group-hover:opacity-100">
                   <span className="grid size-14 translate-y-2 place-items-center rounded-full bg-white/15 text-white opacity-0 backdrop-blur transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                     <Search size={24} />
                   </span>
                 </span>
                 <span className="absolute bottom-5 left-5 right-5 translate-y-2 opacity-90 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  <span className="mb-2 inline-flex items-center gap-2 rounded-full bg-indigo-500/30 px-3 py-1 text-xs font-bold text-white backdrop-blur">
+                  <span className="mb-2 inline-flex items-center gap-2 rounded-full bg-[#5b351f]/90 px-3 py-1 text-xs font-bold text-white backdrop-blur">
                     <Plus size={13} />
                     {item.category}
                   </span>
@@ -147,10 +160,10 @@ export default function Gallery() {
             ))}
           </div>
 
-          <div className="mt-12 rounded-none bg-[#02024f] px-6 py-8 text-center text-white shadow-2xl shadow-slate-950/10">
-            <h2 className="text-2xl font-black">Need Quality Industrial Packaging Solutions?</h2>
+          <div className="mt-12 bg-[#2a170f] px-6 py-8 text-center text-white shadow-[0_18px_38px_rgba(63,36,23,0.2)]">
+            <h2 className="font-serif text-3xl font-normal">Need Quality Industrial Packaging Solutions?</h2>
             <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
-              <a className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-indigo-950/25 transition hover:-translate-y-1 hover:from-violet-600 hover:to-sky-400" href={whatsappUrl} target="_blank" rel="noreferrer">
+              <a className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fff8ed] px-7 py-4 text-sm font-extrabold text-[#5b351f] transition hover:-translate-y-1 hover:bg-[#fff2dd]" href={whatsappUrl} target="_blank" rel="noreferrer">
                 <WhatsAppIcon className="size-5" /> Request Quote
               </a>
               <a className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1 hover:bg-white/15" href={whatsappUrl} target="_blank" rel="noreferrer">
@@ -183,8 +196,8 @@ export default function Gallery() {
             <img className="max-h-[75vh] w-full object-cover" src={activeItem.image} alt={activeItem.title} width="1200" height="800" decoding="async" />
             <div className="flex items-center justify-between gap-4 px-5 py-4">
               <div>
-                <h2 className="text-xl font-black text-[#02024f]">{activeItem.title}</h2>
-                <p className="text-sm font-semibold text-indigo-700">{activeItem.category}</p>
+                <h2 className="text-xl font-black text-[#2a170f]">{activeItem.title}</h2>
+                <p className="text-sm font-semibold text-[#8b4f24]">{activeItem.category}</p>
               </div>
               <span className="text-sm font-bold text-slate-500">{activeIndex + 1} / {filteredItems.length}</span>
             </div>

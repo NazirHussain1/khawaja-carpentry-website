@@ -157,11 +157,12 @@ function quoteUrl(capacity) {
   return createWhatsAppUrl(`Hello, I need a quote for ${capacity} Plastic Jumbo Bags.`);
 }
 
-function SectionHeading({ title, subtitle }) {
+function SectionHeading({ eyebrow, title, subtitle }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <h2 className="text-3xl font-black text-[#02024f] sm:text-4xl">{title}</h2>
-      {subtitle && <p className="mt-4 text-base leading-7 text-slate-600">{subtitle}</p>}
+      {eyebrow && <span className="inline-flex border-b border-[#d9bd98] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#8b4f24]">{eyebrow}</span>}
+      <h2 className="mt-5 font-serif text-4xl font-normal leading-tight text-[#2a170f] sm:text-5xl">{title}</h2>
+      {subtitle && <p className="mt-5 text-base leading-8 text-slate-600">{subtitle}</p>}
     </div>
   );
 }
@@ -178,7 +179,7 @@ function ImageLightbox({ image, onClose }) {
       onClick={onClose}
     >
       <button
-        className="absolute right-4 top-4 z-10 grid size-11 place-items-center rounded-full bg-white text-[#02024f] shadow-xl transition hover:bg-slate-100 focus:outline-none focus:ring-4 focus:ring-white/40"
+        className="absolute right-4 top-4 z-10 grid size-11 place-items-center rounded-full bg-white text-[#2a170f] shadow-xl transition hover:bg-slate-100 focus:outline-none focus:ring-4 focus:ring-white/40"
         type="button"
         aria-label="Close image preview"
         onClick={onClose}
@@ -203,19 +204,16 @@ function CapacitySection({ item, index, onImageOpen }) {
   };
 
   return (
-    <section className="bg-[#fffefa] scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8" id={item.id}>
+    <section className={`${isAlt ? 'bg-[#f7efe2]' : 'bg-[#fff8ed]'} scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8`} id={item.id}>
       <div className={`mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center ${isAlt ? 'lg:[&>*:first-child]:order-2' : ''}`}>
         <button
-          className="group block cursor-pointer overflow-hidden focus:outline-none focus:ring-4 focus:ring-[#b9c7c2]"
+          className="group block cursor-pointer overflow-hidden focus:outline-none focus:ring-4 focus:ring-[#d9bd98]"
           type="button"
           aria-label={`Open full image for ${item.heading}`}
           onClick={() => onImageOpen(productImage)}
-          data-aos={isAlt ? 'fade-right' : 'fade-left'}
-          data-aos-delay={index * 150}
-          data-aos-duration="800"
         >
           <img
-            className="h-80 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-96"
+            className="h-80 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-96 shadow-[0_18px_38px_rgba(63,36,23,0.08)]"
             src={productImage.src}
             alt={productImage.alt}
             width="1000"
@@ -224,26 +222,22 @@ function CapacitySection({ item, index, onImageOpen }) {
             decoding="async"
           />
         </button>
-        <div
-          data-aos={isAlt ? 'fade-left' : 'fade-right'}
-          data-aos-delay={index * 150 + 100}
-          data-aos-duration="800"
-        >
-          <span className="border-b border-[#b9c7c2] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#52837d]">
+        <div>
+          <span className="border-b border-[#d9bd98] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#8b4f24]">
             {item.label} Capacity
           </span>
-          <h2 className="mt-4 font-serif text-4xl font-normal leading-tight text-[#173b42] sm:text-5xl">{item.heading}</h2>
+          <h2 className="mt-4 font-serif text-4xl font-normal leading-tight text-[#2a170f] sm:text-5xl">{item.heading}</h2>
           <p className="mt-4 text-base leading-8 text-slate-600">{item.description}</p>
-          <div className="mt-6 overflow-hidden border-t border-[#dedbd2]">
+          <div className="mt-6 overflow-hidden border-t border-[#ead2b5]">
             {item.specs.map(([label, value]) => (
               <div className="grid grid-cols-[44%_1fr] border-b border-slate-100 last:border-b-0" key={label}>
-                <strong className="bg-[#fffefa] px-4 py-3 text-sm text-[#315b5d]">{label}</strong>
+                <strong className="bg-[#fff8ed] px-4 py-3 text-sm text-[#315b5d]">{label}</strong>
                 <span className="px-4 py-3 text-sm font-medium text-slate-700">{value}</span>
               </div>
             ))}
           </div>
           <a
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-[50px] bg-gradient-to-r from-indigo-600 to-sky-500 px-9 py-[14px] text-base font-semibold text-white shadow-xl shadow-indigo-950/20 transition hover:-translate-y-1 hover:from-violet-600 hover:to-sky-400"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#5b351f] px-9 py-4 text-base font-semibold text-white shadow-xl shadow-[#2a170f]/20 transition hover:-translate-y-1 hover:bg-[#2a170f]"
             href={quoteUrl(item.quoteLabel)}
             target="_blank"
             rel="noreferrer"
@@ -267,28 +261,40 @@ export default function PlasticJumboBags() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#02024f] via-indigo-800 to-sky-600 px-4 py-20 text-white sm:px-6 lg:px-8">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.18),transparent_34%),radial-gradient(circle_at_bottom_left,rgba(125,211,252,0.16),transparent_28%)]" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl">
-          <nav className="flex flex-wrap items-center gap-2 text-sm font-semibold text-sky-100" aria-label="Breadcrumb">
+      <section className="relative isolate min-h-[calc(100svh-150px)] overflow-hidden bg-[#2a170f] text-white lg:h-[calc(100vh-128px)] lg:min-h-[540px]">
+        <img className="absolute inset-0 -z-20 h-full w-full object-cover" src="https://res.cloudinary.com/dqrldug5h/image/upload/v1786590697/khawaja-carpentry/gvlxhu5tub1xya5e6nwl.webp" alt="" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,rgba(42,23,15,0.92),rgba(91,53,31,0.72)_50%,rgba(42,23,15,0.62))]" aria-hidden="true" />
+        <div className="relative mx-auto flex min-h-[calc(100svh-150px)] max-w-7xl flex-col justify-center px-4 py-7 sm:px-6 lg:h-full lg:min-h-0 lg:px-8 lg:py-6">
+          <nav className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#fff2dd]" aria-label="Breadcrumb">
             <a className="transition hover:text-white" href="/" data-spa-link="true">Home</a>
             <span>/</span>
             <a className="transition hover:text-white" href="/products" data-spa-link="true">Products</a>
             <span>/</span>
             <span className="text-white">Plastic Jumbo Bags</span>
           </nav>
-          <div className="mt-10 max-w-4xl">
-            <h1 className="text-4xl font-black leading-tight sm:text-5xl lg:text-7xl">Plastic Jumbo Bags - All Capacities</h1>
-            <p className="mt-6 max-w-3xl text-base leading-8 text-slate-100 sm:text-xl">
-              Heavy-duty FIBC jumbo bags for bulk material storage, transportation, export, construction, agriculture, and industrial applications. Available in multiple load capacities.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a className="inline-flex items-center justify-center gap-2 rounded-[50px] bg-gradient-to-r from-indigo-600 to-sky-500 px-9 py-[14px] text-base font-semibold text-white shadow-xl shadow-indigo-950/25 transition hover:-translate-y-1 hover:from-violet-600 hover:to-sky-400" href={quoteUrl('Plastic Jumbo Bags')} target="_blank" rel="noreferrer">
-                <WhatsAppIcon className="size-5" /> Get Best Price
-              </a>
-              <a className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-4 text-sm font-extrabold text-white backdrop-blur transition hover:-translate-y-1 hover:bg-white/15" href={quoteUrl('Plastic Jumbo Bags')} target="_blank" rel="noreferrer">
-                <WhatsAppIcon className="size-5" /> WhatsApp Now
-              </a>
+          <div className="flex flex-1 items-center pt-6 lg:pt-2">
+            <div className="w-full max-w-xl">
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#f3c16a] sm:text-xs">Plastic Jumbo Bags</span>
+              <h1 className="brand-arabic-style mt-3 max-w-xl text-4xl leading-[0.98] sm:text-5xl lg:text-6xl">Heavy-Duty FIBC Jumbo Bags</h1>
+              <h2 className="mt-3 text-lg font-semibold text-[#fff2dd] sm:text-xl lg:text-2xl">For Bulk Material Handling Across UAE</h2>
+              <p className="mt-2 max-w-lg text-sm leading-6 text-slate-100 sm:text-base sm:leading-7">
+                High-quality polypropylene jumbo bags designed for safe storage and transportation of sand, cement, chemicals, grains, minerals, fertilizers, industrial waste, and bulk materials.
+              </p>
+              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+                {introFeatures.map((feature) => (
+                  <li className="flex items-start gap-2 text-sm font-bold text-slate-100" key={feature}>
+                    <CheckCircle2 className="mt-0.5 shrink-0 text-[#f3c16a]" size={18} /> {feature}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#fff8ed] px-6 py-3 text-sm font-bold text-[#5b351f] shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:bg-[#fff2dd] sm:min-h-0" href={quoteUrl('Plastic Jumbo Bags')} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon className="size-5" /> Get Quote
+                </a>
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/45 bg-black/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-1 hover:bg-white/10 sm:min-h-0" href={quoteUrl('Plastic Jumbo Bags')} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon className="size-5" /> WhatsApp Now
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -297,7 +303,7 @@ export default function PlasticJumboBags() {
       <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
           <button
-            className="group block cursor-pointer overflow-hidden rounded-3xl shadow-2xl shadow-slate-950/15 focus:outline-none focus:ring-4 focus:ring-indigo-300"
+            className="group block cursor-pointer overflow-hidden text-left shadow-2xl shadow-slate-950/15 outline-none ring-offset-4 transition hover:shadow-[#2a170f]/20 focus:ring-4 focus:ring-[#d9bd98]"
             type="button"
             aria-label="Open full image for plastic jumbo bags"
             onClick={() => setLightboxImage(introImage)}
@@ -313,7 +319,7 @@ export default function PlasticJumboBags() {
           </button>
           <div>
             <span className="text-xs font-black uppercase tracking-[0.2em] text-indigo-700">Plastic Jumbo Bags</span>
-            <h2 className="mt-4 text-4xl font-black leading-tight text-[#02024f] sm:text-5xl">Heavy-Duty FIBC Jumbo Bags for Bulk Material Handling</h2>
+            <h2 className="mt-4 font-serif text-4xl font-normal leading-tight text-[#2a170f] sm:text-5xl">Heavy-Duty FIBC Jumbo Bags for Bulk Material Handling</h2>
             <p className="mt-5 text-base leading-8 text-slate-600 sm:text-lg">
               High-quality polypropylene jumbo bags designed for safe storage and transportation of sand, cement, chemicals, grains, minerals, fertilizers, industrial waste, and bulk materials.
             </p>
@@ -324,81 +330,81 @@ export default function PlasticJumboBags() {
                 </li>
               ))}
             </ul>
-            <a className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-indigo-950/25 transition hover:-translate-y-1 hover:from-violet-600 hover:to-sky-400" href={quoteUrl('Plastic Jumbo Bags')} target="_blank" rel="noreferrer">
+            <a className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-[#5b351f] px-9 py-4 text-base font-semibold text-white shadow-xl shadow-[#2a170f]/20 transition hover:-translate-y-1 hover:bg-[#2a170f]" href={quoteUrl('Plastic Jumbo Bags')} target="_blank" rel="noreferrer">
               <WhatsAppIcon className="size-5" /> Get Best Price
             </a>
           </div>
         </div>
       </section>
 
-      <section className="px-4 py-14 sm:px-6 lg:px-8" style={{ backgroundColor: '#F2E6EE' }} id="jumbo-capacities">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading title="Choose Jumbo Bag Capacity" />
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {capacities.map((item, index) => (
-              <a
-                className={`inline-flex items-center gap-2 rounded-[50px] border-2 px-[34px] py-3 text-base font-semibold transition-all duration-300 ${
-                  activeCapacity === item.id 
-                    ? 'border-sky-500 bg-sky-500 text-white shadow-lg' 
-                    : 'border-gray-200 bg-white text-[#02024f] hover:border-sky-400 hover:bg-sky-50 hover:text-sky-600'
-                }`}
-                href={`#${item.id}`}
-                onClick={() => setActiveCapacity(item.id)}
-                key={item.id}
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              className={`inline-flex items-center gap-2 rounded-[50px] border-2 px-[34px] py-3 text-base font-semibold transition-all duration-300 ${
-                activeCapacity === 'custom-jumbo-bag' 
-                  ? 'border-sky-500 bg-sky-500 text-white shadow-lg' 
-                  : 'border-sky-500 bg-sky-500 text-white shadow-lg hover:border-sky-600 hover:bg-sky-600'
-              }`}
-              href="#custom-jumbo-bag"
-              onClick={() => setActiveCapacity('custom-jumbo-bag')}
-            >
-              Custom Capacity
-            </a>
-          </div>
-        </div>
-      </section>
+<section className="bg-[#f7efe2] px-4 py-14 sm:px-6 lg:px-8" id="jumbo-capacities">
+  <div className="mx-auto max-w-7xl">
+    <SectionHeading eyebrow="Select Capacity" title="Choose Jumbo Bag Capacity" />
+    <div className="mt-8 flex flex-wrap justify-center gap-3">
+      {capacities.map((item, index) => (
+        <a
+          className={`inline-flex items-center gap-2 rounded-full border-2 px-6 py-3 text-base font-semibold transition-all duration-300 ${
+            activeCapacity === item.id 
+              ? 'border-[#5b351f] bg-[#5b351f] text-white shadow-lg' 
+              : 'border-[#ead2b5] bg-white text-[#02024f] hover:border-[#8b4f24] hover:bg-[#fff8ed] hover:text-[#8b4f24]'
+          }`}
+          href={`#${item.id}`}
+          onClick={() => setActiveCapacity(item.id)}
+          key={item.id}
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        className={`inline-flex items-center gap-2 rounded-full border-2 px-6 py-3 text-base font-semibold transition-all duration-300 ${
+          activeCapacity === 'custom-jumbo-bag' 
+            ? 'border-[#5b351f] bg-[#5b351f] text-white shadow-lg' 
+            : 'border-[#5b351f] bg-[#5b351f] text-white shadow-lg hover:border-[#2a170f] hover:bg-[#2a170f]'
+        }`}
+        href="#custom-jumbo-bag"
+        onClick={() => setActiveCapacity('custom-jumbo-bag')}
+      >
+        Custom Capacity
+      </a>
+    </div>
+  </div>
+</section>
 
       {capacities.map((item, index) => (
         <CapacitySection item={item} index={index} onImageOpen={setLightboxImage} key={item.id} />
       ))}
 
-      <section className="bg-[#F2E6EE] px-4 py-[70px] sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading title="All Capacities at a Glance" />
-          <div className="mt-10 overflow-x-auto rounded-none border border-slate-200 bg-white shadow-xl shadow-slate-950/5">
-            <table className="min-w-[760px] overflow-hidden text-left text-sm">
-              <thead className="bg-[#02024f] text-white">
-                <tr>
-                  {['Capacity', 'Typical Size (cm)', 'Material', 'Loops', 'Safety Factor'].map((head) => (
-                    <th className="px-5 py-4 font-black first:rounded-tl-3xl last:rounded-tr-3xl" key={head}>
-                      {head}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {capacityGlanceRows.map(([capacity, size, material, loops, safety]) => (
-                  <tr className="transition hover:bg-indigo-50/60" key={capacity}>
-                    <td className="px-5 py-4 font-black text-[#02024f]">{capacity}</td>
-                    <td className="px-5 py-4 font-semibold text-slate-700">{size}</td>
-                    <td className="px-5 py-4 text-slate-700">{material}</td>
-                    <td className="px-5 py-4 text-slate-700">{loops}</td>
-                    <td className="px-5 py-4 text-slate-700">{safety}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+<section className="bg-[#f7efe2] px-4 py-20 sm:px-6 lg:px-8">
+  <div className="mx-auto max-w-7xl">
+    <SectionHeading eyebrow="Quick Reference" title="All Capacities at a Glance" />
+    <div className="mt-10 overflow-x-auto border border-[#ead2b5] bg-white shadow-[0_18px_38px_rgba(63,36,23,0.08)]">
+      <table className="min-w-[760px] overflow-hidden text-left text-sm">
+        <thead className="bg-[#2a170f] text-white">
+          <tr>
+            {['Capacity', 'Typical Size (cm)', 'Material', 'Loops', 'Safety Factor'].map((head) => (
+              <th className="px-5 py-4 font-black first:rounded-tl-3xl last:rounded-tr-3xl" key={head}>
+                {head}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-100">
+          {capacityGlanceRows.map(([capacity, size, material, loops, safety]) => (
+            <tr className="transition hover:bg-[#fff8ed]/60" key={capacity}>
+              <td className="px-5 py-4 font-black text-[#2a170f]">{capacity}</td>
+              <td className="px-5 py-4 font-semibold text-slate-700">{size}</td>
+              <td className="px-5 py-4 text-slate-700">{material}</td>
+              <td className="px-5 py-4 text-slate-700">{loops}</td>
+              <td className="px-5 py-4 text-slate-700">{safety}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-      <section className="scroll-mt-24 bg-[#f4f8ff] px-4 py-16 sm:px-6 lg:px-8" id="custom-jumbo-bag">
+      <section className="bg-[#f7efe2] px-4 py-16 sm:px-6 lg:px-8" id="custom-jumbo-bag">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
           <div className="grid min-h-80 place-items-center rounded-none bg-white p-10 text-center shadow-2xl shadow-indigo-950/10 ring-1 ring-indigo-100">
             <div>
@@ -424,114 +430,114 @@ export default function PlasticJumboBags() {
         </div>
       </section>
 
-      <section className="bg-white px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading title="Types of Jumbo Bags" />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {bagTypes.map((type) => (
-              <article className="rounded-none border border-indigo-100 bg-white p-6 text-center shadow-lg shadow-indigo-950/5" key={type}>
-                <PackageCheck className="mx-auto text-indigo-600" size={32} />
-                <h3 className="mt-4 text-lg font-black text-[#02024f]">{type}</h3>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+<section className="bg-[#fff8ed] px-4 py-20 sm:px-6 lg:px-8">
+  <div className="mx-auto max-w-7xl">
+    <SectionHeading eyebrow="Variants" title="Types of Jumbo Bags" />
+    <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {bagTypes.map((type) => (
+        <article className="border border-[#ead2b5] bg-white p-6 text-center shadow-[0_18px_38px_rgba(63,36,23,0.08)]" key={type}>
+          <PackageCheck className="mx-auto text-[#8b4f24]" size={32} />
+          <h3 className="mt-4 font-black text-[#2a170f]">{type}</h3>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
 
-      <section className="bg-[#F2E6EE] px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading title="Industries We Serve" />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {industries.map((industry) => (
-              <article className="rounded-none border border-indigo-100 bg-white p-6 text-center shadow-lg shadow-indigo-950/5" key={industry}>
-                <Truck className="mx-auto text-indigo-600" size={32} />
-                <h3 className="mt-4 text-lg font-black text-[#02024f]">{industry}</h3>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+<section className="bg-[#f7efe2] px-4 py-20 sm:px-6 lg:px-8">
+  <div className="mx-auto max-w-7xl">
+    <SectionHeading eyebrow="Coverage" title="Industries We Serve" />
+    <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {industries.map((industry) => (
+        <article className="border border-[#ead2b5] bg-white p-6 text-center shadow-[0_18px_38px_rgba(63,36,23,0.08)]" key={industry}>
+          <Truck className="mx-auto text-[#8b4f24]" size={32} />
+          <h3 className="mt-4 font-black text-[#2a170f]">{industry}</h3>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
 
-      <section className="bg-white px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading title="Why Choose Our Jumbo Bags?" />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map(([Icon, title]) => (
-              <article className="rounded-none border border-indigo-100 bg-white p-6 text-center shadow-lg shadow-indigo-950/5" key={title}>
-                <Icon className="mx-auto text-indigo-600" size={32} />
-                <h3 className="mt-4 text-lg font-black text-[#02024f]">{title}</h3>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+<section className="bg-[#fff8ed] px-4 py-20 sm:px-6 lg:px-8">
+  <div className="mx-auto max-w-7xl">
+    <SectionHeading eyebrow="Benefits" title="Why Choose Our Jumbo Bags?" />
+    <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {features.map(([Icon, title]) => (
+        <article className="border border-[#ead2b5] bg-white p-6 text-center shadow-[0_18px_38px_rgba(63,36,23,0.08)]" key={title}>
+          <Icon className="mx-auto text-[#8b4f24]" size={32} />
+          <h3 className="mt-4 font-black text-[#2a170f]">{title}</h3>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
 
-      <section className="bg-[#F2E6EE] px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading title="Jumbo Bag Capacity Guide" />
-          <div className="mt-10 overflow-x-auto rounded-none border border-slate-200 bg-white shadow-xl shadow-slate-950/5">
-            <table className="min-w-full text-left text-sm">
-              <thead className="bg-[#02024f] text-white">
-                <tr>
-                  {['Capacity', 'Application', 'Safety Factor', 'Industry'].map((head) => <th className="px-4 py-3 font-black" key={head}>{head}</th>)}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {capacities.map((item) => (
-                  <tr className={item.quoteLabel === '1000 KG' ? 'bg-indigo-50/60' : ''} key={item.id}>
-                    <td className="px-4 py-3 font-black text-[#02024f]">{item.quoteLabel}</td>
-                    <td className="px-4 py-3">{item.application}</td>
-                    <td className="px-4 py-3">{item.safety}</td>
-                    <td className="px-4 py-3">{item.industry}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+<section className="bg-[#f7efe2] px-4 py-20 sm:px-6 lg:px-8">
+  <div className="mx-auto max-w-7xl">
+    <SectionHeading eyebrow="Capacity Guide" title="Jumbo Bag Capacity Guide" />
+    <div className="mt-10 overflow-x-auto border border-[#ead2b5] bg-white shadow-[0_18px_38px_rgba(63,36,23,0.08)]">
+      <table className="min-w-full text-left text-sm">
+        <thead className="bg-[#2a170f] text-white">
+          <tr>
+            {['Capacity', 'Application', 'Safety Factor', 'Industry'].map((head) => <th className="px-4 py-3 font-black" key={head}>{head}</th>)}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-100">
+          {capacities.map((item) => (
+            <tr className={item.quoteLabel === '1000 KG' ? 'bg-[#fff8ed]/60' : ''} key={item.id}>
+              <td className="px-4 py-3 font-black text-[#2a170f]">{item.quoteLabel}</td>
+              <td className="px-4 py-3">{item.application}</td>
+              <td className="px-4 py-3">{item.safety}</td>
+              <td className="px-4 py-3">{item.industry}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-      <section className="bg-white px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <SectionHeading title="Frequently Asked Questions" />
-          <div className="mt-10 grid gap-4">
-            {faqs.map(([question, answer], index) => {
-              const isOpen = openFaq === index;
-              return (
-                <article className="overflow-hidden rounded-none border border-slate-200 bg-white shadow-sm" key={question}>
-                  <button className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left" type="button" onClick={() => setOpenFaq(isOpen ? -1 : index)}>
-                    <span className="font-black text-[#02024f]">{question}</span>
-                    <ChevronDown className={`shrink-0 text-indigo-600 transition ${isOpen ? 'rotate-180' : ''}`} size={20} />
-                  </button>
-                  <div className={`grid transition-all duration-300 ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-                    <div className="overflow-hidden">
-                      <p className="border-t border-slate-100 px-6 pb-6 pt-4 text-sm leading-7 text-slate-600">{answer}</p>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+<section className="bg-[#fff8ed] px-4 py-20 sm:px-6 lg:px-8">
+  <div className="mx-auto max-w-4xl">
+    <SectionHeading eyebrow="FAQs" title="Frequently Asked Questions" />
+    <div className="mt-10 grid gap-4">
+      {faqs.map(([question, answer], index) => {
+        const isOpen = openFaq === index;
+        return (
+          <article className="overflow-hidden rounded-none border border-[#ead2b5] bg-white shadow-[0_12px_28px_rgba(63,36,23,0.06)]" key={question}>
+            <button className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left" type="button" onClick={() => setOpenFaq(isOpen ? -1 : index)}>
+              <span className="font-black text-[#2a170f]">{question}</span>
+              <ChevronDown className={`shrink-0 text-[#8b4f24] transition ${isOpen ? 'rotate-180' : ''}`} size={20} />
+            </button>
+            <div className={`grid transition-all duration-300 ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+              <div className="overflow-hidden">
+                <p className="border-t border-[#ead2b5] px-6 pb-6 pt-4 text-sm leading-7 text-slate-600">{answer}</p>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
 
-      <ProductInquirySection productType="Jumbo Bags" />
+<ProductInquirySection productType="Jumbo Bags" />
 
-      <section className="bg-[#02024f] px-4 py-14 text-center text-white sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-black">Need Plastic Jumbo Bags?</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300">500 KG to 2500 KG capacities available. Bulk orders, custom printing, and fast UAE delivery.</p>
-        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <a className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1" href={quoteUrl('Plastic Jumbo Bags')} target="_blank" rel="noreferrer">
-            <WhatsAppIcon className="size-5" /> WhatsApp Us
-          </a>
-          <a className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1 hover:bg-white/15" href={quoteUrl('Plastic Jumbo Bags')} target="_blank" rel="noreferrer">
-            Get Quote
-          </a>
-          <a className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1 hover:bg-white/15" href="tel:+971588441600">
-            <CallIcon className="size-5" /> Call Now
-          </a>
-        </div>
-      </section>
+<section className="bg-[#2a170f] px-4 py-14 text-center text-white sm:px-6 lg:px-8">
+  <h2 className="font-serif text-4xl font-normal">Need Plastic Jumbo Bags?</h2>
+  <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#fff2dd]">500 KG to 2500 KG capacities available. Bulk orders, custom printing, and fast UAE delivery.</p>
+  <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+    <a className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fff8ed] px-7 py-4 text-sm font-extrabold text-[#5b351f] transition hover:-translate-y-1 hover:bg-[#fff2dd]" href={quoteUrl('Plastic Jumbo Bags')} target="_blank" rel="noreferrer">
+      <WhatsAppIcon className="size-5" /> WhatsApp Us
+    </a>
+    <a className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1 hover:bg-white/15" href={quoteUrl('Plastic Jumbo Bags')} target="_blank" rel="noreferrer">
+      Get Quote
+    </a>
+    <a className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1 hover:bg-white/15" href="tel:+971588441600">
+      <CallIcon className="size-5" /> Call Now
+    </a>
+  </div>
+</section>
       <ImageLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
     </>
   );

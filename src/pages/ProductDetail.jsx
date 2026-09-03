@@ -1,5 +1,4 @@
 import { Suspense, lazy } from 'react';
-import CTASection from '../components/common/CTASection.jsx';
 import ProductDetails from '../components/products/ProductDetails.jsx';
 import products from '../data/products.js';
 
@@ -25,17 +24,16 @@ export default function ProductDetail({ slug }) {
   return (
     <>
       <ProductDetails product={product} />
-      <CTASection />
     </>
   );
 }
 
 function ProductPageSkeleton() {
   return (
-    <section className="min-h-[520px] bg-slate-950 px-4 py-16 text-white sm:px-6 lg:px-8" aria-label="Loading product page">
+    <section className="min-h-[520px] bg-[#2a170f] px-4 py-16 text-white sm:px-6 lg:px-8" aria-label="Loading product page">
       <div className="mx-auto max-w-7xl">
         <div className="h-8 w-40 animate-pulse rounded-full bg-white/10" />
-        <div className="mt-8 h-14 max-w-4xl animate-pulse rounded-2xl bg-white/10 sm:h-20" />
+        <div className="mt-8 h-14 max-w-4xl animate-pulse rounded-none bg-white/10 sm:h-20" />
         <div className="mt-5 h-5 max-w-2xl animate-pulse rounded-full bg-white/10" />
       </div>
     </section>

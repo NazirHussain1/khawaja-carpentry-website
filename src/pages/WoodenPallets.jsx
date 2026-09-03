@@ -278,11 +278,12 @@ function sizeButtonLabel(item) {
   return item.quoteLabel.includes('x') ? item.quoteLabel.toUpperCase() : item.label;
 }
 
-function SectionHeading({ title, subtitle }) {
+function SectionHeading({ eyebrow, title, subtitle }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <h2 className="text-3xl font-black text-[#02024f] sm:text-4xl">{title}</h2>
-      {subtitle && <p className="mt-4 text-base leading-7 text-slate-600">{subtitle}</p>}
+      {eyebrow && <span className="inline-flex border-b border-[#d9bd98] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#8b4f24]">{eyebrow}</span>}
+      <h2 className="mt-5 font-serif text-4xl font-normal leading-tight text-[#2a170f] sm:text-5xl">{title}</h2>
+      {subtitle && <p className="mt-5 text-base leading-8 text-slate-600">{subtitle}</p>}
     </div>
   );
 }
@@ -292,16 +293,16 @@ function SizeSection({ item, index, onImageOpen }) {
   const fullImageUrl = imageUrl(item.image);
 
   return (
-    <section className="bg-[#fffefa] scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8" id={item.id}>
+    <section className={`${isAlt ? 'bg-[#f7efe2]' : 'bg-[#fff8ed]'} scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8`} id={item.id}>
       <div className={`mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center ${isAlt ? 'lg:[&>*:first-child]:order-2' : ''}`}>
         <button
-          className="group block overflow-hidden text-left outline-none focus:ring-4 focus:ring-[#b9c7c2]"
+          className="group block overflow-hidden text-left outline-none focus:ring-4 focus:ring-[#d9bd98]"
           type="button"
           onClick={() => onImageOpen({ src: fullImageUrl, alt: item.heading })}
           aria-label={`Open full image for ${item.heading}`}
         >
           <img
-            className="h-80 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-96"
+            className="h-80 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-96 shadow-[0_18px_38px_rgba(63,36,23,0.08)]"
             src={fullImageUrl}
             alt={item.heading}
             width="1000"
@@ -311,12 +312,12 @@ function SizeSection({ item, index, onImageOpen }) {
           />
         </button>
         <div>
-          <span className="border-b border-[#b9c7c2] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#52837d]">
-            New &amp; Refurbished
+          <span className="border-b border-[#d9bd98] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#8b4f24]">
+            New & Refurbished
           </span>
-          <h2 className="mt-4 font-serif text-4xl font-normal leading-tight text-[#173b42] sm:text-5xl">{item.heading}</h2>
+          <h2 className="mt-4 font-serif text-4xl font-normal leading-tight text-[#2a170f] sm:text-5xl">{item.heading}</h2>
           <p className="mt-4 text-base leading-8 text-slate-600">{item.description}</p>
-          <div className="mt-6 overflow-hidden border-t border-[#dedbd2]">
+          <div className="mt-6 overflow-hidden border-t border-[#ead2b5]">
             {[
               ['Dimensions', item.dimensions],
               ['Availability', item.availability],
@@ -325,13 +326,13 @@ function SizeSection({ item, index, onImageOpen }) {
               ['Treatment', 'Heat Treated ISPM-15 available']
             ].map(([label, value]) => (
               <div className="grid grid-cols-[44%_1fr] border-b border-slate-100 last:border-b-0" key={label}>
-                <strong className="bg-[#fffefa] px-4 py-3 text-sm text-[#315b5d]">{label}</strong>
+                <strong className="bg-[#fff8ed] px-4 py-3 text-sm text-[#315b5d]">{label}</strong>
                 <span className="px-4 py-3 text-sm font-medium text-slate-700">{value}</span>
               </div>
             ))}
           </div>
           <a
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-[50px] bg-gradient-to-r from-indigo-600 to-sky-500 px-9 py-[14px] text-base font-semibold text-white shadow-xl shadow-indigo-950/20 transition hover:-translate-y-1 hover:from-violet-600 hover:to-sky-400"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#5b351f] px-9 py-4 text-base font-semibold text-white shadow-xl shadow-[#2a170f]/20 transition hover:-translate-y-1 hover:bg-[#2a170f]"
             href={quoteUrl(item.quoteLabel)}
             target="_blank"
             rel="noreferrer"
@@ -356,7 +357,7 @@ function ImageLightbox({ image, onClose }) {
       onClick={onClose}
     >
       <button
-        className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-white text-[#02024f] shadow-xl transition hover:scale-105 hover:bg-slate-100 focus:outline-none focus:ring-4 focus:ring-white/40 sm:right-6 sm:top-6"
+        className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-white text-[#2a170f] shadow-xl transition hover:scale-105 hover:bg-slate-100 focus:outline-none focus:ring-4 focus:ring-white/40 sm:right-6 sm:top-6"
         type="button"
         onClick={onClose}
         aria-label="Close image preview"
@@ -384,49 +385,46 @@ export default function WoodenPallets() {
 
   return (
     <>
-      <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
-          <button
-            className="group block overflow-hidden rounded-3xl text-left shadow-2xl shadow-slate-950/15 outline-none ring-offset-4 transition hover:shadow-indigo-950/20 focus:ring-4 focus:ring-indigo-300"
-            type="button"
-            onClick={() => setLightboxImage(heroImage)}
-            aria-label="Open full wooden pallets image"
-          >
-            <img
-              className="h-[360px] w-full object-cover transition duration-500 group-hover:scale-105 sm:h-[460px]"
-              src={heroImage.src}
-              alt={heroImage.alt}
-              width="1200"
-              height="800"
-              decoding="async"
-            />
-          </button>
-          <div>
-            <span className="text-xs font-black uppercase tracking-[0.2em] text-indigo-700">Wooden Pallets</span>
-            <h1 className="mt-4 text-4xl font-black leading-tight text-[#02024f] sm:text-5xl lg:text-6xl">Premium Quality Wooden Pallets for Every Industry</h1>
-            <p className="mt-5 text-base leading-8 text-slate-600 sm:text-lg">
-              We manufacture and supply high-quality wooden pallets across UAE for warehouses, factories, logistics, export, shipping, and industrial storage. Choose from new, used, refurbished, heavy-duty, normal, ISPM-15, and custom-size pallets.
-            </p>
-            <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-              {heroFeatures.map((feature) => (
-                <li className="flex items-start gap-2 text-sm font-bold text-slate-700" key={feature}>
-                  <CheckCircle2 className="mt-0.5 shrink-0 text-indigo-600" size={18} /> {feature}
-                </li>
-              ))}
-            </ul>
-            <a
-              className="mt-8 inline-flex items-center justify-center gap-2 rounded-[50px] bg-gradient-to-r from-indigo-600 to-sky-500 px-9 py-[14px] text-base font-semibold text-white shadow-xl shadow-indigo-950/25 transition hover:-translate-y-1 hover:from-violet-600 hover:to-sky-400"
-              href={quoteUrl('wooden pallets')}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <WhatsAppIcon className="size-5" /> WhatsApp / Get Best Price
-            </a>
+      <section className="relative isolate min-h-[calc(100svh-150px)] overflow-hidden bg-[#2a170f] text-white lg:h-[calc(100vh-128px)] lg:min-h-[540px]">
+        <img className="absolute inset-0 -z-20 h-full w-full object-cover" src="https://res.cloudinary.com/dqrldug5h/image/upload/v1786590697/khawaja-carpentry/gvlxhu5tub1xya5e6nwl.webp" alt="" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,rgba(42,23,15,0.92),rgba(91,53,31,0.72)_50%,rgba(42,23,15,0.62))]" aria-hidden="true" />
+        <div className="relative mx-auto flex min-h-[calc(100svh-150px)] max-w-7xl flex-col justify-center px-4 py-7 sm:px-6 lg:h-full lg:min-h-0 lg:px-8 lg:py-6">
+          <nav className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#fff2dd]" aria-label="Breadcrumb">
+            <a className="transition hover:text-white" href="/" data-spa-link="true">Home</a>
+            <span>/</span>
+            <a className="transition hover:text-white" href="/products" data-spa-link="true">Products</a>
+            <span>/</span>
+            <span className="text-white">Wooden Pallets</span>
+          </nav>
+          <div className="flex flex-1 items-center pt-6 lg:pt-2">
+            <div className="w-full max-w-xl">
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#f3c16a] sm:text-xs">Wooden Pallets</span>
+              <h1 className="brand-arabic-style mt-3 max-w-xl text-4xl leading-[0.98] sm:text-5xl lg:text-6xl">Premium Quality Wooden Pallets</h1>
+              <h2 className="mt-3 text-lg font-semibold text-[#fff2dd] sm:text-xl lg:text-2xl">For Every Industry Across UAE</h2>
+              <p className="mt-2 max-w-lg text-sm leading-6 text-slate-100 sm:text-base sm:leading-7">
+                We manufacture and supply high-quality wooden pallets across UAE for warehouses, factories, logistics, export, shipping, and industrial storage.
+              </p>
+              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+                {heroFeatures.map((feature) => (
+                  <li className="flex items-start gap-2 text-sm font-bold text-slate-100" key={feature}>
+                    <CheckCircle2 className="mt-0.5 shrink-0 text-[#f3c16a]" size={18} /> {feature}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#fff8ed] px-6 py-3 text-sm font-bold text-[#5b351f] shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:bg-[#fff2dd] sm:min-h-0" href={quoteUrl('wooden pallets')} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon className="size-5" /> Get Quote
+                </a>
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/45 bg-black/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-1 hover:bg-white/10 sm:min-h-0" href="tel:+971588441600">
+                  <CallIcon className="size-5" /> Call Now
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="px-4 py-14 sm:px-6 lg:px-8" style={{ backgroundColor: '#F2E6EE' }} id="sizes">
+      <section className="bg-[#f7efe2] px-4 py-14 sm:px-6 lg:px-8" id="sizes">
         <div className="mx-auto max-w-7xl">
           <SectionHeading title="Jump to Any Size" />
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -457,51 +455,51 @@ export default function WoodenPallets() {
         <SizeSection item={item} index={index} onImageOpen={setLightboxImage} key={item.id} />
       ))}
 
-      <section className="bg-[#F2E6EE] px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading title="Why Buy Wooden Pallets from Us?" />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {benefits.map((feature) => (
-              <article className="rounded-none border border-indigo-100 bg-white p-6 text-center shadow-lg shadow-indigo-950/5" key={feature}>
-                <ShieldCheck className="mx-auto text-indigo-600" size={32} />
-                <h3 className="mt-4 text-lg font-black text-[#02024f]">{feature}</h3>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+<section className="bg-[#f7efe2] px-4 py-20 sm:px-6 lg:px-8">
+  <div className="mx-auto max-w-7xl">
+    <SectionHeading eyebrow="Why Us" title="Why Buy Wooden Pallets from Us?" />
+    <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {benefits.map((feature) => (
+        <article className="border border-[#ead2b5] bg-white p-6 text-center shadow-[0_18px_38px_rgba(63,36,23,0.08)]" key={feature}>
+          <ShieldCheck className="mx-auto text-[#8b4f24]" size={32} />
+          <h3 className="mt-4 font-black text-[#2a170f]">{feature}</h3>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
 
-      <section className="bg-white px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <SectionHeading title="Frequently Asked Questions" />
-          <div className="mt-10 grid gap-4">
-            {faqs.map(([question, answer], index) => {
-              const isOpen = openFaq === index;
-              return (
-                <article className="overflow-hidden rounded-none border border-slate-200 bg-white shadow-sm" key={question}>
-                  <button className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left" type="button" onClick={() => setOpenFaq(isOpen ? -1 : index)}>
-                    <span className="font-black text-[#02024f]">{question}</span>
-                    <ChevronDown className={`shrink-0 text-indigo-600 transition ${isOpen ? 'rotate-180' : ''}`} size={20} />
-                  </button>
-                  <div className={`grid transition-all duration-300 ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-                    <div className="overflow-hidden">
-                      <p className="border-t border-slate-100 px-6 pb-6 pt-4 text-sm leading-7 text-slate-600">{answer}</p>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+<section className="bg-[#fff8ed] px-4 py-20 sm:px-6 lg:px-8">
+  <div className="mx-auto max-w-4xl">
+    <SectionHeading eyebrow="FAQs" title="Frequently Asked Questions" />
+    <div className="mt-10 grid gap-4">
+      {faqs.map(([question, answer], index) => {
+        const isOpen = openFaq === index;
+        return (
+          <article className="overflow-hidden rounded-none border border-[#ead2b5] bg-white shadow-[0_12px_28px_rgba(63,36,23,0.06)]" key={question}>
+            <button className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left" type="button" onClick={() => setOpenFaq(isOpen ? -1 : index)}>
+              <span className="font-black text-[#2a170f]">{question}</span>
+              <ChevronDown className={`shrink-0 text-[#8b4f24] transition ${isOpen ? 'rotate-180' : ''}`} size={20} />
+            </button>
+            <div className={`grid transition-all duration-300 ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+              <div className="overflow-hidden">
+                <p className="border-t border-[#ead2b5] px-6 pb-6 pt-4 text-sm leading-7 text-slate-600">{answer}</p>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
 
       <ProductInquirySection productType="Wooden Pallets" />
 
-      <section className="bg-[#02024f] px-4 py-14 text-center text-white sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-black">Need Wooden Pallets in UAE?</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300">Choose your size, send a WhatsApp message, and get the best price for your order.</p>
+      <section className="bg-[#2a170f] px-4 py-14 text-center text-white sm:px-6 lg:px-8">
+        <h2 className="font-serif text-4xl font-normal">Need Wooden Pallets in UAE?</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#fff2dd]">Choose your size, send a WhatsApp message, and get the best price for your order.</p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <a className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1" href={quoteUrl('wooden pallets')} target="_blank" rel="noreferrer">
+          <a className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fff8ed] px-7 py-4 text-sm font-extrabold text-[#5b351f] transition hover:-translate-y-1 hover:bg-[#fff2dd]" href={quoteUrl('wooden pallets')} target="_blank" rel="noreferrer">
             <WhatsAppIcon className="size-5" /> Request Quote
           </a>
           <a className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1 hover:bg-white/15" href="tel:+971588441600">

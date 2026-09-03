@@ -77,10 +77,10 @@ const highlights = [
 ];
 
 const stats = [
-  ['20', 'Wooden Pallet Sizes'],
-  ['5', 'Plastic Pallet Sizes'],
-  ['6', 'Crate Options'],
-  ['5', 'Jumbo Bag Capacities']
+  ['20', '+', 'Wooden Pallet Sizes'],
+  ['5', '', 'Plastic Pallet Sizes'],
+  ['6', '', 'Crate Options'],
+  ['5', '', 'Jumbo Bag Capacities']
 ];
 
 const reasons = [
@@ -110,8 +110,8 @@ function productImageUrl(value) {
 function SectionHeading({ eyebrow, title, subtitle }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      {eyebrow && <span className="text-xs font-black uppercase tracking-[0.2em] text-[#52837d]">{eyebrow}</span>}
-      <h2 className="mt-3 font-serif text-4xl font-normal text-[#173b42] sm:text-5xl">{title}</h2>
+      {eyebrow && <span className="inline-flex border-b border-[#d9bd98] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#8b4f24]">{eyebrow}</span>}
+      <h2 className="mt-5 font-serif text-4xl font-normal leading-tight text-[#2a170f] sm:text-5xl">{title}</h2>
       {subtitle && <p className="mt-5 text-base leading-8 text-slate-600">{subtitle}</p>}
     </div>
   );
@@ -141,46 +141,52 @@ export default function Products() {
 
   return (
     <>
-      <section
-        className="relative isolate min-h-[460px] bg-slate-950 text-white sm:min-h-[520px]"
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg, rgba(2, 2, 79, 0.94), rgba(22, 17, 86, 0.86), rgba(2, 6, 23, 0.62)), url('https://res.cloudinary.com/dqrldug5h/image/upload/v1786590697/khawaja-carpentry/gvlxhu5tub1xya5e6nwl.webp')",
-          backgroundPosition: 'center',
-          backgroundSize: 'cover'
-        }}
-      >
-        <div className="mx-auto flex min-h-[460px] max-w-7xl items-center px-4 py-16 sm:min-h-[520px] sm:px-6 sm:py-20 lg:px-8">
-          <div className="max-w-4xl">
-            <span className="border-b border-white/40 px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-sky-100">Products — Complete Range</span>
-            <h1 className="brand-arabic-style mt-6 max-w-4xl text-5xl leading-[0.98] sm:text-6xl lg:text-8xl">Faisal Fareed Woods TR L.L.C Sharjah UAE</h1>
-            <p className="mt-6 max-w-3xl text-base leading-8 text-slate-200 sm:text-xl">
-              Complete range of wooden pallets, wooden crates, plastic pallets, and jumbo bags. All sizes with free delivery across UAE.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-indigo-950/30 transition hover:-translate-y-1" href={whatsappUrl} target="_blank" rel="noreferrer">
-                <WhatsAppIcon className="size-5" /> Get Quote
-              </a>
-              <a className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-4 text-sm font-extrabold text-white backdrop-blur transition hover:-translate-y-1 hover:bg-white/15" href="tel:+971588441600">
-                <CallIcon className="size-5" /> Call Now
-              </a>
+      <section className="relative isolate min-h-[calc(100svh-150px)] overflow-hidden bg-[#2a170f] text-white lg:h-[calc(100vh-128px)] lg:min-h-[540px]">
+        <img className="absolute inset-0 -z-20 h-full w-full object-cover" src="https://res.cloudinary.com/dqrldug5h/image/upload/v1786590697/khawaja-carpentry/gvlxhu5tub1xya5e6nwl.webp" alt="" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,rgba(42,23,15,0.92),rgba(91,53,31,0.72)_50%,rgba(42,23,15,0.62))]" aria-hidden="true" />
+        <div className="relative mx-auto flex min-h-[calc(100svh-150px)] max-w-7xl flex-col justify-center px-4 py-7 sm:px-6 lg:h-full lg:min-h-0 lg:px-8 lg:py-6">
+          <nav className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#fff2dd]" aria-label="Breadcrumb">
+            <a className="transition hover:text-white" href="/" data-spa-link="true">Home</a>
+            <span>/</span>
+            <span className="text-white">Products</span>
+          </nav>
+          <div className="flex flex-1 items-center pt-6 lg:pt-2">
+            <div className="w-full max-w-xl">
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#f3c16a] sm:text-xs">Products — Complete Range</span>
+              <h1 className="brand-arabic-style mt-3 max-w-xl text-4xl leading-[0.98] sm:text-5xl lg:text-6xl">Faisal Fareed Woods TR L.L.C</h1>
+              <h2 className="mt-3 text-lg font-semibold text-[#fff2dd] sm:text-xl lg:text-2xl">Pallets, Crates &amp; Industrial Packaging Supplier</h2>
+              <p className="mt-2 max-w-lg text-sm leading-6 text-slate-100 sm:text-base sm:leading-7">
+                Complete range of wooden pallets, wooden crates, plastic pallets, and jumbo bags. All sizes with free delivery across UAE.
+              </p>
+              <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#fff8ed] px-6 py-3 text-sm font-bold text-[#5b351f] shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:bg-[#fff2dd] sm:min-h-0" href={whatsappUrl} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon className="size-5" /> Get Quote
+                </a>
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/45 bg-black/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-1 hover:bg-white/10 sm:min-h-0" href="tel:+971588441600">
+                  <CallIcon className="size-5" /> Call Now
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#fffefa] px-4 py-20 sm:px-6 lg:px-8">
+      <section className="bg-[#f7efe2] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading title="What We Offer" subtitle="Four product categories serving every industry across the UAE." />
+          <SectionHeading eyebrow="Our Range" title="What We Offer" subtitle="Four product categories serving every industry across the UAE." />
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            {categoryProducts.map((product, index) => (
-              <article className="product-section-enter group relative min-h-80 overflow-hidden bg-slate-900 text-white" style={{ animationDelay: `${index * 120}ms` }} key={product.title}>
+            {categoryProducts.map((product) => (
+              <article className="group relative min-h-80 overflow-hidden rounded-none bg-[#2a170f] text-white shadow-[0_18px_38px_rgba(63,36,23,0.16)]" key={product.title}>
                 <img className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" src={productImageUrl(product.image)} alt={product.title} width="700" height="460" loading="lazy" decoding="async" />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-slate-950/10 transition duration-500 group-hover:via-slate-950/75" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2a170f]/95 via-[#2a170f]/55 to-[#2a170f]/10 transition duration-500 group-hover:via-[#2a170f]/75" />
                 <div className="relative flex min-h-80 flex-col justify-end p-6">
-                  <h3 className="font-serif text-3xl font-normal">{product.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-200">{product.description}</p>
-                  <a className="mt-0 max-h-0 overflow-hidden text-sm font-bold text-sky-200 opacity-0 transition-all duration-500 group-hover:mt-4 group-hover:max-h-12 group-hover:opacity-100" href={product.href} data-spa-link="true">
+                  <div className="flex items-center gap-2 text-[#f3c16a]">
+                    <PackageCheck size={19} />
+                    <span className="text-xs font-black uppercase tracking-[0.18em]">Product range</span>
+                  </div>
+                  <h3 className="mt-3 font-serif text-3xl font-normal">{product.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#fff2dd]">{product.description}</p>
+                  <a className="mt-0 max-h-0 overflow-hidden text-sm font-bold text-[#ffe4b7] opacity-0 transition-all duration-500 group-hover:mt-3 group-hover:max-h-12 group-hover:opacity-100" href={product.href} data-spa-link="true">
                     {product.button} <ArrowRight className="ml-1 inline" size={16} />
                   </a>
                 </div>
@@ -193,17 +199,17 @@ export default function Products() {
       {highlights.map((item, index) => {
         const isAlt = index % 2 === 0;
         return (
-          <section className="product-section-enter bg-[#fffefa] px-4 py-20 sm:px-6 lg:px-8" style={{ animationDelay: `${index * 140}ms` }} key={item.title}>
+          <section className={`${index % 2 === 0 ? 'bg-[#fff8ed]' : 'bg-[#f7efe2]'} px-4 py-20 sm:px-6 lg:px-8`} key={item.title}>
             <div className={`mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center ${!isAlt ? 'lg:[&>*:first-child]:order-2' : ''}`}>
-              <img className="product-image-motion h-96 w-full object-cover" src={imageUrl(item.image)} alt={item.title} width="1100" height="720" loading="lazy" decoding="async" />
+              <img className="h-96 w-full object-cover shadow-[0_18px_38px_rgba(63,36,23,0.08)]" src={imageUrl(item.image)} alt={item.title} width="1100" height="720" loading="lazy" decoding="async" />
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-700">{item.eyebrow}</span>
-                <h2 className="mt-3 text-3xl font-black text-[#02024f] sm:text-4xl">{item.title}</h2>
+                <span className="inline-flex border-b border-[#d9bd98] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#8b4f24]">{item.eyebrow}</span>
+                <h2 className="mt-5 font-serif text-4xl font-normal leading-tight text-[#2a170f] sm:text-5xl">{item.title}</h2>
                 <p className="mt-5 text-base leading-8 text-slate-600">{item.description}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {item.badges.map((badge) => <span className="border-b border-[#b9c7c2] px-1 py-2 text-sm font-bold text-[#315b5d]" key={badge}>{badge}</span>)}
+                  {item.badges.map((badge) => <span className="border-b border-[#d9bd98] px-1 py-2 text-sm font-bold text-[#8b4f24]" key={badge}>{badge}</span>)}
                 </div>
-                <a className="mt-7 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-950/20 transition hover:-translate-y-1" href={item.href} data-spa-link="true">
+                <a className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#5b351f] px-7 py-3 text-sm font-extrabold text-white shadow-xl shadow-[#2a170f]/20 transition hover:-translate-y-1 hover:bg-[#2a170f]" href={item.href} data-spa-link="true">
                   {item.cta} <ArrowRight size={16} />
                 </a>
               </div>
@@ -212,25 +218,25 @@ export default function Products() {
         );
       })}
 
-      <section className="bg-[#02024f] px-4 py-16 text-center text-white sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map(([value, label]) => (
-            <div key={label}>
-              <strong className="block text-5xl font-black text-sky-300">{value}</strong>
-              <span className="mt-2 block text-sm font-semibold text-slate-300">{label}</span>
-            </div>
+      <section className="bg-[#2a170f] px-4 py-16 text-white sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {stats.map(([value, suffix, label]) => (
+            <article className="border border-white/15 bg-white/10 p-7 text-center shadow-xl shadow-black/10 backdrop-blur" key={label}>
+              <strong className="block font-serif text-4xl font-normal text-white sm:text-5xl">{value}{suffix}</strong>
+              <span className="mt-3 block text-xs font-black uppercase tracking-wide text-[#fff2dd]">{label}</span>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="bg-[#fffefa] px-4 py-20 sm:px-6 lg:px-8">
+      <section className="bg-[#fff8ed] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading title="Why Buy from Faisal Fareed Woods TR L.L.C?" />
+          <SectionHeading eyebrow="Why Us" title="Why Buy from Faisal Fareed Woods TR L.L.C?" />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {reasons.map(([Icon, title, text]) => (
-              <article className="border-t border-[#dedbd2] p-6 text-center transition-colors hover:bg-[#f4f4ef]" key={title}>
-                <Icon className="mx-auto text-[#52837d]" size={34} />
-                <h3 className="mt-4 font-serif text-2xl font-normal text-[#173b42]">{title}</h3>
+              <article className="border border-[#ead2b5] bg-white p-6 text-center shadow-[0_18px_38px_rgba(63,36,23,0.08)] transition hover:border-[#d18a2f]" key={title}>
+                <Icon className="mx-auto text-[#8b4f24]" size={34} />
+                <h3 className="mt-4 font-serif text-2xl font-normal text-[#2a170f]">{title}</h3>
                 <p className="mt-2 text-sm leading-7 text-slate-600">{text}</p>
               </article>
             ))}
@@ -238,46 +244,52 @@ export default function Products() {
         </div>
       </section>
 
-      <section className="bg-[#fffefa] px-4 py-14 sm:px-6 lg:px-8">
+      <section className="bg-[#f7efe2] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading title="Industries We Serve" />
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {industries.map((industry) => <span className="border-b border-[#b9c7c2] px-2 py-3 text-sm font-bold text-[#315b5d]" key={industry}>{industry}</span>)}
+          <SectionHeading eyebrow="Coverage" title="Industries We Serve" />
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {industries.map((industry) => (
+              <article className="flex items-center justify-center gap-3 border border-[#ead2b5] bg-white p-5 shadow-[0_12px_28px_rgba(63,36,23,0.06)]" key={industry}>
+                <PackageCheck className="shrink-0 text-[#8b4f24]" size={22} />
+                <span className="font-black text-[#2a170f]">{industry}</span>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-white px-4 py-16 sm:px-6 lg:px-8">
+      <section className="bg-[#fff8ed] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <h2 className="text-3xl font-black text-[#02024f] sm:text-4xl">Need a Quick Quote?</h2>
-            <p className="mt-4 text-base leading-8 text-slate-600">Tell us what you need on WhatsApp and get a quote within minutes.</p>
+            <span className="inline-flex border-b border-[#d9bd98] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#8b4f24]">Quick Quote</span>
+            <h2 className="mt-5 font-serif text-4xl font-normal text-[#2a170f] sm:text-5xl">Need a Quick Quote?</h2>
+            <p className="mt-5 text-base leading-8 text-slate-600">Tell us what you need on WhatsApp and get a quote within minutes.</p>
             <div className="mt-6 grid gap-4">
               {['Message us on WhatsApp with your requirements', 'Receive a detailed quote within minutes', 'Confirm your order', 'Free delivery to your location across UAE'].map((step, index) => (
                 <div className="flex items-center gap-3" key={step}>
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-indigo-600 text-sm font-black text-white">{index + 1}</span>
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#5b351f] text-sm font-black text-white">{index + 1}</span>
                   <span className="font-semibold text-slate-700">{step}</span>
                 </div>
               ))}
             </div>
           </div>
-          <div className="border-t border-[#b9c7c2] p-10 text-center">
+          <div className="border border-[#ead2b5] bg-white p-10 text-center shadow-[0_18px_38px_rgba(63,36,23,0.08)]">
             <WhatsAppIcon className="mx-auto size-20 text-[#25D366]" />
-            <h3 className="mt-4 font-serif text-3xl font-normal text-[#173b42]">WhatsApp Us Now</h3>
+            <h3 className="mt-4 font-serif text-3xl font-normal text-[#2a170f]">WhatsApp Us Now</h3>
             <p className="mt-2 font-semibold text-slate-600">+971 54 204 6121</p>
-            <a className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-indigo-950/20 transition hover:-translate-y-1" href={whatsappUrl} target="_blank" rel="noreferrer">
+            <a className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#5b351f] px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-[#2a170f]/20 transition hover:-translate-y-1 hover:bg-[#2a170f]" href={whatsappUrl} target="_blank" rel="noreferrer">
               <WhatsAppIcon className="size-5" /> Start Chat
             </a>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#173b42] px-4 py-16 text-center text-white sm:px-6 lg:px-8">
-        <PackageCheck className="mx-auto text-sky-300" size={42} />
+      <section className="bg-[#2a170f] px-4 py-14 text-center text-white sm:px-6 lg:px-8">
+        <PackageCheck className="mx-auto text-[#f3c16a]" size={42} />
         <h2 className="mt-4 font-serif text-4xl font-normal">Browse Our Full Product Range</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300">Wooden pallets, plastic pallets, wooden crates and jumbo bags. All sizes. Best prices in UAE.</p>
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#fff2dd]">Wooden pallets, plastic pallets, wooden crates and jumbo bags. All sizes. Best prices in UAE.</p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <a className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1" href={whatsappUrl} target="_blank" rel="noreferrer">
+          <a className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fff8ed] px-7 py-4 text-sm font-extrabold text-[#5b351f] transition hover:-translate-y-1 hover:bg-[#fff2dd]" href={whatsappUrl} target="_blank" rel="noreferrer">
             <WhatsAppIcon className="size-5" /> Get Quote
           </a>
           <a className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1 hover:bg-white/15" href="tel:+971588441600">

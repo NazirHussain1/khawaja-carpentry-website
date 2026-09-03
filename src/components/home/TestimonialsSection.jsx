@@ -1,5 +1,6 @@
 import { BadgeCheck, Quote, Star } from 'lucide-react';
-import WhatsAppIcon from '../common/WhatsAppIcon.jsx';
+import { QUOTE_WHATSAPP_URL } from '../../data/home.js';
+import { PrimaryButton, WhatsAppIcon } from '../ui/index.js';
 
 const testimonials = [
   {
@@ -20,60 +21,51 @@ const testimonials = [
   }
 ];
 
-const whatsappUrl = `https://wa.me/971542046121?text=${encodeURIComponent('Hello, I need a free quote from a trusted pallet supplier in UAE.')}`;
-
 export default function TestimonialsSection() {
   return (
-    <section className="bg-white px-4 py-16 sm:px-6 lg:px-8">
+    <section className="bg-[#fff8ed] px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-indigo-700">
-            <BadgeCheck size={14} />
+          <span className="inline-flex border-b border-[#d9bd98] px-1 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#8b4f24]">
             Verified Client Reviews
           </span>
-          <h2 className="mt-5 text-3xl font-black text-[#02024f] sm:text-4xl">Client Testimonials</h2>
-          <p className="mt-4 text-base leading-7 text-slate-600">
+          <h2 className="mt-5 font-serif text-4xl font-normal leading-tight text-[#2a170f] sm:text-5xl">Client Testimonials</h2>
+          <p className="mt-5 text-base leading-8 text-slate-600">
             Trusted by warehouses, factories, exporters, and logistics companies across UAE.
           </p>
         </div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {testimonials.map((item) => (
-            <article className="group rounded-none border border-slate-200 bg-slate-50 p-7 shadow-md shadow-slate-950/5 transition duration-300 hover:shadow-2xl hover:shadow-indigo-950/10" key={item.name}>
+            <article className="group border border-[#ead2b5] bg-white p-7 shadow-[0_18px_38px_rgba(63,36,23,0.08)] transition duration-300 hover:border-[#d18a2f] hover:shadow-[0_22px_44px_rgba(63,36,23,0.14)]" key={item.name}>
               <div className="flex items-start justify-between gap-4">
-                <div className="grid size-12 place-items-center rounded-none bg-gradient-to-br from-indigo-600 to-sky-500 text-white shadow-lg shadow-indigo-950/20">
+                <div className="grid size-12 place-items-center rounded-full bg-[#fff8ed] text-[#8b4f24] shadow-lg shadow-[#2a170f]/20">
                   <Quote size={23} />
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#fff8ed] px-3 py-1 text-xs font-bold text-[#8b4f24]">
                   <BadgeCheck size={13} />
                   Verified
                 </span>
               </div>
 
-              <div className="mt-5 flex gap-1 text-yellow-400" aria-label="5 star rating">
+              <div className="mt-5 flex gap-1 text-[#f3c16a]" aria-label="5 star rating">
                 {[0, 1, 2, 3, 4].map((star) => (
-                  <Star fill="currentColor" size={18} strokeWidth={0} key={star} />
+                  <Star className="transition duration-300 group-hover:scale-110" fill="currentColor" size={18} strokeWidth={0} key={star} />
                 ))}
               </div>
 
-              <p className="mt-5 text-sm leading-7 text-slate-600">&quot;{item.review}&quot;</p>
-              <h3 className="mt-6 text-lg font-black text-[#02024f]">{item.name}</h3>
+              <p className="mt-5 text-sm leading-7 text-slate-600">"{item.review}"</p>
+              <h3 className="mt-6 font-serif text-2xl font-normal text-[#2a170f]">{item.name}</h3>
             </article>
           ))}
         </div>
 
-        <div className="mt-12 rounded-none bg-[#02024f] px-6 py-8 text-center text-white shadow-2xl shadow-slate-950/10">
-          <h3 className="text-2xl font-black">Looking for a trusted pallet supplier in UAE?</h3>
+        <div className="mt-12 bg-[#2a170f] px-6 py-8 text-center text-white shadow-[0_18px_38px_rgba(63,36,23,0.2)]">
+          <h3 className="font-serif text-3xl font-normal">Looking for a trusted pallet supplier in UAE?</h3>
           <div className="mt-5 flex justify-center">
-            <a
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-indigo-950/25 transition duration-300 hover:-translate-y-1 hover:from-violet-600 hover:to-sky-400"
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <WhatsAppIcon className="size-5" />
-              Get Free Quote
-            </a>
+            <PrimaryButton href={QUOTE_WHATSAPP_URL} target="_blank" rel="noreferrer">
+              <WhatsAppIcon className="size-5" /> Get Free Quote
+            </PrimaryButton>
           </div>
         </div>
       </div>

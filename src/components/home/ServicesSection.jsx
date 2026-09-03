@@ -1,5 +1,6 @@
 import { Boxes, Factory, Hammer, Package, Recycle } from 'lucide-react';
-import WhatsAppIcon from '../common/WhatsAppIcon.jsx';
+import { QUOTE_WHATSAPP_URL } from '../../data/home.js';
+import { PrimaryButton, WhatsAppIcon } from '../ui/index.js';
 
 const services = [
   {
@@ -24,8 +25,6 @@ const services = [
   }
 ];
 
-const whatsappUrl = `https://wa.me/971542046121?text=${encodeURIComponent('Hello, I need a service quote for pallets and packaging.')}`;
-
 export default function ServicesSection() {
   return (
     <section className="bg-transparent px-4 py-20 sm:px-6 lg:px-8">
@@ -44,7 +43,7 @@ export default function ServicesSection() {
         <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {services.map(({ title, description, icon: Icon }, index) => (
             <article
-              className="group relative min-h-72 overflow-hidden rounded-md border border-[#ead2b5] bg-white p-7 shadow-[0_18px_38px_rgba(63,36,23,0.08)] transition-colors duration-500 hover:border-[#d18a2f] hover:bg-[#fffaf2]"
+              className="group relative min-h-72 overflow-hidden rounded-none border border-[#ead2b5] bg-white p-7 shadow-[0_18px_38px_rgba(63,36,23,0.08)] transition-colors duration-500 hover:border-[#d18a2f] hover:bg-[#fffaf2]"
               key={title}
             >
               <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#5b351f] via-[#8b4f24] to-[#d18a2f]" />
@@ -56,7 +55,7 @@ export default function ServicesSection() {
                 className="pointer-events-none absolute -right-12 -top-12 size-32 rounded-full bg-[#d18a2f]/10"
                 aria-hidden="true"
               />
-              <div className="relative grid size-14 place-items-center rounded-md bg-[#fff2dd] text-[#8b4f24] ring-1 ring-[#d9bd98] transition-colors duration-500 group-hover:bg-[#5b351f] group-hover:text-white">
+              <div className="relative grid size-14 place-items-center rounded-none bg-[#fff2dd] text-[#8b4f24] ring-1 ring-[#d9bd98] transition-colors duration-500 group-hover:bg-[#5b351f] group-hover:text-white">
                 <Icon size={28} />
               </div>
               <div className="relative">
@@ -69,15 +68,9 @@ export default function ServicesSection() {
         </div>
 
         <div className="mt-10 flex justify-center">
-          <a
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-indigo-950/25 transition duration-300 hover:-translate-y-1 hover:from-violet-600 hover:to-sky-400"
-            href={whatsappUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <WhatsAppIcon className="size-5" />
-            Get Service Quote
-          </a>
+          <PrimaryButton href={QUOTE_WHATSAPP_URL} target="_blank" rel="noreferrer">
+            <WhatsAppIcon className="size-5" /> Get Service Quote
+          </PrimaryButton>
         </div>
       </div>
     </section>
